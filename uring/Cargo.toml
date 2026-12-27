@@ -1,0 +1,19 @@
+[package]
+name = "uring"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "uring"
+
+[features]
+test-util = []
+
+[dependencies]
+io-uring.workspace = true
+libc.workspace = true
+slab.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

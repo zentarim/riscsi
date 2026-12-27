@@ -1,0 +1,11 @@
+# The riscsi-cmd library adds a Block Device per backend
+
+The control protocol adds a Block Device with one `block_device add` that names its `backend`, and the riscsi-cmd library (ADR-0079) offers three methods for it instead of one: `block_device_add_raw_file`, `block_device_add_qcow2` and `block_device_add_host_block_device`, on `Client` and in `riscsi_cmd.commands`. Each takes the name and path, and the rest by keyword only, so a call cannot put a value in the wrong field. Each takes only the options its backend accepts: the L2 and refcount cache sizes and `guess_backing_format` are QCOW2's alone. Each sends its `backend`, and `provisioning`, `direct` and `read_only` with their defaults when not given: `thin`, or `full` for a Host Block Device (ADR-0098), and false. The logical and physical block sizes and the rotation rate are sent only when given, because the server finds them from the medium. `punch_holes` is sent only when given too, because the server refuses it on a fully provisioned Block Device (ADR-0150), and `guess_backing_format` only when true (ADR-0145). The library used to mirror the wire with one `block_device_add(backend=...)`, which took the cache sizes for every backend and left the server to refuse them.
+
+The command line keeps `block_device add --backend`, a Config document keeps `backend` in `[[block_device]]`, and the wire keeps its one operation. The command line and a Config merge pick the method from the backend, with `raw_file` when none is given. A cache size or `guess_backing_format` with another backend is refused before anything is sent: a usage error on the command line, and an error that names the Block Device and the key for a Config document.
+
+## Considered options
+
+- **Keep one `block_device_add` and check the cache sizes against `backend`.** Rejected: a caller learns which options a backend takes only from a refusal at run time, and one default for `provisioning` would not fit all three backends.
+- **Keep a public dispatcher beside the three methods** for the command line and merge. Rejected: it would bring the generic method back under its old name.
+- **Split the command line, or the wire, into one command per backend.** Rejected: the command line and Config documents already read the backend as data, and a wire change would change the server and the schema for no gain to it.

@@ -1,0 +1,15 @@
+[package]
+name = "riscsi-qcow2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "riscsi_qcow2"
+
+[features]
+test-util = []
+
+[dependencies]
+libc.workspace = true
+thiserror.workspace = true

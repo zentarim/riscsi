@@ -1,0 +1,44 @@
+[package]
+name = "riscsi-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "riscsi-server"
+path = "src/main.rs"
+
+[features]
+integration = []
+
+[[test]]
+name = "discovery_session"
+required-features = ["integration"]
+
+[[test]]
+name = "normal_session"
+required-features = ["integration"]
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+env_logger.workspace = true
+libc.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+uring = { path = "../uring" }
+riscsi-blockdev = { path = "../riscsi-blockdev" }
+riscsi-qcow2 = { path = "../riscsi-qcow2" }
+riscsi-control = { path = "../riscsi-control" }
+riscsi-iscsi = { path = "../riscsi-iscsi" }
+riscsi-scsi = { path = "../riscsi-scsi" }
+
+[dev-dependencies]
+clap_mangen.workspace = true
+uring = { path = "../uring", features = ["test-util"] }
+riscsi-blockdev = { path = "../riscsi-blockdev", features = ["test-util"] }
+tempfile.workspace = true
+riscsi-qcow2 = { path = "../riscsi-qcow2", features = ["test-util"] }
+tokio = { workspace = true, features = ["test-util"] }

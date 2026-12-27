@@ -1,0 +1,22 @@
+# GET LBA STATUS reports the backend's map
+
+Every data LU answers GET LBA STATUS (16), service action 12h of SERVICE ACTION IN (16), from what its Block Device knows of its map. QEMU's iSCSI client reads the first descriptor: it copies no deallocated range in `qemu-img convert`, and reads it as zeros when LBPRZ is set. So riscsi reports an LBA deallocated only when the backend's own map leaves it without stored data. The command used to get INVALID OPERATION CODE, which went because QEMU takes that as every LBA mapped. GET LBA STATUS (32) still gets INVALID OPERATION CODE. LUN 0 refuses the command (ADR-0017).
+
+**The command.** REPORT TYPE follows SBC-4 5.5, although riscsi claims SBC-3 (ADR-0111), and RTP is one. Types 00h to 04h and 10h are processed, and a reserved type is INVALID FIELD IN CDB. Type 04h returns no descriptors, because riscsi has no anchored LBAs (ADR-0061). Type 10h returns none either, because riscsi knows of no LBA that may return an unrecovered error. A starting LBA past the last one is LOGICAL BLOCK ADDRESS OUT OF RANGE, which is checked before an ALLOCATION LENGTH of zero, and that length is GOOD with no data. The command needs a ready LU, as a read does (ADR-0100, ADR-0109), and refuses a format in progress and a format corrupt LU in the same way. It waits for no older command of its Session, since SBC-4 5.5.1 lets the answer be out of date: its range runs to the capacity, so it would wait for almost every write.
+
+**Per backend.** A fully provisioned LU on any backend looks at nothing, and reports every LBA mapped: 0h for type 00h, and 3h for types 01h and 02h (SBC-4 5.5.2.2). That holds for a sparse Raw File too. A thin LU asks its Block Device:
+
+- A Raw File reports the holes `lseek` finds with `SEEK_DATA` and `SEEK_HOLE` as deallocated, and the rest as mapped, as tgt does. `lseek` has no ring operation, so the look runs on the Target thread, as the probes of ADR-0109 do. The filesystem tracks holes per filesystem block, so an UNMAP that covers part of one leaves its LBAs mapped. A range `fallocate` reserved but never wrote reads as a hole, and is reported deallocated. `ENXIO` makes the rest of the file deallocated. Any other error ends the command with MEDIUM ERROR, which probes for a lost medium.
+- A Host Block Device has no map to ask. Every LBA has an unknown provisioning status, so type 00h reports 0h, type 01h reports 4h, and types 02h and 03h return no descriptors.
+- QCOW2 reads its cluster map through every Layer. A zero cluster, or a hole in every Layer, is deallocated. A data or compressed cluster in the first Layer that holds the bytes, a Backing file's included, is mapped: those LBAs read the Backing file's bytes, not zeros. An L2 table that is not cached is read through the ring into scratch, and kept in the cache.
+
+A logical block is mapped when any of its bytes is mapped, and deallocated only when all of them are, so a cluster or a filesystem block smaller than the logical block never makes one deallocated.
+
+**How much one command reports.** The descriptors fill the allocation length, at least one, or reach the capacity, and adjacent LBAs with one status make one descriptor, split at 2^32 - 1 blocks. On QCOW2 the look reads whatever L2 tables it needs until it has found a descriptor to report, and then ends before it would read another. Adding up a fully written 1 TiB image of 64 KiB clusters would otherwise read 2048 tables in one command. PARAMETER DATA LENGTH counts the descriptors returned. COMPLETION CONDITION is 011b when they reach the capacity, 001b when the allocation length cut them short, and 000b when the look on QCOW2 stopped first. The extents travel back from the backend in the command's medium buffer, so the look runs as any other medium transfer, and a slot of one logical block holds at least 20 of them.
+
+## Considered Options
+
+- **Every LBA mapped or unknown,** whatever the backend. Rejected: it is correct, but an initiator that copies the LU, such as `qemu-img convert`, then reads and writes every LBA.
+- **FIEMAP for a Raw File,** which also reports ranges that are reserved but unwritten. Rejected: riscsi could only report those as anchored, which it does not support (ADR-0061).
+- **REPORT TYPE as SBC-3 has it,** with byte 14 ignored and RTP zero. Rejected: filtering by type costs little once the extents exist.
+- **Scan to the capacity,** as tgt does. Rejected: on QCOW2 it reads every L2 table the image has, and SBC-4 5.5.1 lets the device server return fewer descriptors than the allocation length holds.

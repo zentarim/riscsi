@@ -1,0 +1,16 @@
+# JetBrains IDE
+.idea/
+
+# Rust
+/target/
+
+# Python
+__pycache__/
+*.egg-info/
+/riscsi-cmd/build/
+
+# `make build-fio` output. Install with dpkg; do not commit.
+/fio/*.deb
+
+# Load-test runs (images, fio JSON, server logs). Not part of make test.
+/load-testing/results/

@@ -1,0 +1,59 @@
+[Unit]
+Description=riscsi iSCSI target
+Documentation=man:riscsi-server(8)
+Documentation=man:riscsi.toml(5)
+Documentation=file:/usr/share/doc/riscsi/README.md
+# Network Portals bind IP literals, which must be configured first.
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+User=riscsi
+Group=riscsi
+ExecStart=/usr/sbin/riscsi-server
+# A panic aborts the release build, so bring the server back (ADR-0144).
+Restart=on-failure
+# As root, which alone reads /etc/riscsi and its CHAP secrets (ADR-0108).
+ExecStartPost=+/usr/bin/riscsi-cmd --config /etc/riscsi daemon config merge
+RuntimeDirectory=riscsi
+RuntimeDirectoryMode=0750
+LimitMEMLOCK=infinity
+# No capability: port 3260 is not a privileged port.
+CapabilityBoundingSet=
+# The control socket is the only file the server creates.
+UMask=0077
+NoNewPrivileges=yes
+# Only root and riscsi are mapped. Files and devices are still checked
+# against the server's own user and groups, so every grant README gives holds.
+PrivateUsers=yes
+# @system-service holds @aio, and @aio holds io_uring_setup, _enter and
+# _register.
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+# A call the filter misses fails with EPERM instead of killing the server.
+SystemCallErrorNumber=EPERM
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# Images may be anywhere but /usr, /boot, /efi and /etc, under /home and /tmp
+# too, and host block devices are in /dev: no ProtectHome, PrivateTmp,
+# PrivateDevices or ProtectSystem=strict.
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictSUIDSGID=yes
+ProtectKernelLogs=yes
+RemoveIPC=yes
+# The lost medium probe reads only /proc/self/fd (ADR-0109).
+ProtectProc=invisible
+ProcSubset=pid
+
+[Install]
+WantedBy=multi-user.target

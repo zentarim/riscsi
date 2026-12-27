@@ -1,0 +1,11 @@
+[package]
+name = "riscsi-iscsi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "riscsi_iscsi"
+
+[dependencies]
+thiserror.workspace = true

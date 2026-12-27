@@ -1,0 +1,96 @@
+# Project-specific Valgrind suppressions for riscsi.
+# cargo-valgrind applies Rust std suppressions; add crate-specific ones here.
+
+# These tests leak a Buffer region on purpose. The region and table leak
+# tests prove its memory stays mapped after a leak. The failed enter and
+# abort tests leak because such a ring cannot prove the kernel is done with
+# that memory. The buffer-out tests leak because a caller still holds a
+# buffer of the region when its ring is dropped, and the retired-region tests
+# for the same reason after its retirement. The foreign give-back test
+# leaks because a forgotten buffer keeps its region from being freed, and the
+# scratch buffer test because a buffer dropped while unwinding never goes back
+# to its region.
+{
+   region_leak_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*leak_does_not_free_the_memory*
+}
+{
+   table_leak_all_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*leak_all_empties_the_table_without_freeing*
+}
+{
+   ring_failed_enter_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*drop_after_failed_enter_leaks_without_panic*
+}
+{
+   ring_failed_abort_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*drop_after_failed_abort_leaks_without_panic*
+}
+{
+   table_leak_busy_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*leak_busy_leaks_only_regions_with_a_buffer_out*
+}
+{
+   ring_drop_buffer_out_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*drop_leaks_a_region_with_a_buffer_out*
+}
+{
+   io_ring_buffer_outlives_ring_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*buffer_outlives_ring_stays_readable*
+}
+{
+   io_ring_foreign_give_back_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*give_back_forgets_a_buffer_of_another_ring*
+}
+{
+   raw_file_scratch_buffer_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*scratch_buffer_is_a_bug*
+}
+{
+   table_leak_busy_retired_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*leak_busy_leaks_retired_regions*
+}
+{
+   table_leak_all_retired_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*leak_all_leaks_retired_regions*
+}
+{
+   io_ring_retired_buffer_outlives_ring_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*buffer_of_a_retired_region_outlives_ring*
+}

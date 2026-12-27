@@ -1,0 +1,67 @@
+.TH RISCSI\-SERVER 8 "@DATE@" "riscsi @VERSION@" "System Administration"
+.nh
+.ad l
+.SH NAME
+riscsi\-server \- userspace iSCSI target on io_uring
+@SYNOPSIS@
+.SH DESCRIPTION
+.B riscsi\-server
+exports Raw File and QCOW2 images and host block devices as iSCSI logical
+units.
+It starts with no Network Portals and no Targets, listens on its Control
+endpoints, and holds its configuration in memory only:
+.BR riscsi\-cmd (8)
+configures it, and a restart forgets everything.
+The packaged service runs it as the
+.B riscsi
+user and then merges the Config documents in
+.I /etc/riscsi
+with
+.BR riscsi\-cmd .
+.PP
+The server opens only what its user may open, so that user needs access to
+every image and host block device a Config document names.
+@OPTIONS@
+.SH SIGNALS
+.TP
+.BR SIGTERM ", " SIGINT
+Close every Network Portal, Session and Control endpoint, then exit.
+.SH ENVIRONMENT
+.TP
+.B RUST_LOG
+The log filter, such as
+.B info
+or
+.BR debug ;
+warnings and errors are logged when it is unset.
+Logs go to stderr.
+.TP
+.B NOTIFY_SOCKET
+Set by the service manager for a
+.B Type=notify
+unit: the server sends
+.B READY=1
+there once its Control endpoints are bound.
+.SH FILES
+.TP
+.I /var/run/riscsi/control.sock
+The Control endpoint when
+.B \-\-control\-socket
+is omitted.
+.TP
+.I /etc/riscsi
+The Config documents the packaged service merges when it starts.
+.SH EXIT STATUS
+.TP
+.B 0
+The server stopped on a signal.
+.TP
+.B 1
+The server failed to start or failed while running.
+.TP
+.B 2
+The command line was not valid.
+.SH SEE ALSO
+.BR riscsi\-cmd (8),
+.BR riscsi.toml (5),
+.BR systemd.service (5)

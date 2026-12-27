@@ -1,0 +1,689 @@
+{
+  "info": {
+    "base_ref": "ccc039d",
+    "base_commit": "ccc039dcf0d15d14ed6a1d1737d1ba860b45f33e",
+    "head_ref": "ccc039d",
+    "head_commit": "ccc039dcf0d15d14ed6a1d1737d1ba860b45f33e",
+    "image": "raw",
+    "direct": "off",
+    "image_dir": "/tmp",
+    "base_options": [],
+    "head_options": [],
+    "base_target_options": [
+      "--nopin-interval",
+      "0"
+    ],
+    "head_target_options": [
+      "--nopin-interval",
+      "5"
+    ],
+    "order": [
+      "base",
+      "head",
+      "head",
+      "base",
+      "head",
+      "base",
+      "base",
+      "head"
+    ],
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "kernel": "7.2.6-070206-generic",
+    "fio_version": "fio-3.41",
+    "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+    "load": 3.9521484375,
+    "smoke": false
+  },
+  "identical_code": false,
+  "limits": "User mode only. Kernel work, including io_uring, is not counted.",
+  "gate": {
+    "stop": true,
+    "reasons": [
+      "randread-4k-qd1 instructions",
+      "randwrite-4k-qd1 instructions"
+    ]
+  },
+  "jobs": {
+    "randread-4k-qd1": {
+      "verdict": "regressed",
+      "cycle_verdict": "not judged, load",
+      "instructions_per_command": {
+        "base": 12844.05973148346,
+        "head": 12898.99858379364,
+        "change_percent": 0.42773744017643445,
+        "noise_percent": 0.001558173436686575,
+        "p_value": 0.02857142857142857
+      },
+      "cycles_per_command": {
+        "base": 7613.596924781799,
+        "head": 7801.450797080994,
+        "change_percent": 2.467347223068006,
+        "noise_percent": 5.679897080603415,
+        "p_value": 0.2857142857142857
+      },
+      "iops": {
+        "base": 26167.84408,
+        "head": 25128.786085749998,
+        "change_percent": -3.9707436007085817,
+        "noise_percent": 22.539564217994155,
+        "p_value": 0.6857142857142857
+      },
+      "samples": {
+        "base": [
+          {
+            "commands": 262144,
+            "instructions": 12843.99161529541,
+            "cycles": 7684.101226806641,
+            "iops": 23270.66134
+          },
+          {
+            "commands": 262144,
+            "instructions": 12844.088954925537,
+            "cycles": 7587.8558921813965,
+            "iops": 27446.759502
+          },
+          {
+            "commands": 262144,
+            "instructions": 12844.087173461914,
+            "cycles": 7532.614116668701,
+            "iops": 27092.186854
+          },
+          {
+            "commands": 262144,
+            "instructions": 12844.071182250977,
+            "cycles": 7649.816463470459,
+            "iops": 26861.768624
+          }
+        ],
+        "head": [
+          {
+            "commands": 262144,
+            "instructions": 12898.901287078857,
+            "cycles": 8011.815757751465,
+            "iops": 22725.964456
+          },
+          {
+            "commands": 262144,
+            "instructions": 12899.087215423584,
+            "cycles": 7618.998432159424,
+            "iops": 27156.738838
+          },
+          {
+            "commands": 262144,
+            "instructions": 12899.102275848389,
+            "cycles": 7568.70138168335,
+            "iops": 28148.179963
+          },
+          {
+            "commands": 262144,
+            "instructions": 12898.90355682373,
+            "cycles": 8006.287616729736,
+            "iops": 22484.261086
+          }
+        ]
+      }
+    },
+    "randread-4k-qd32": {
+      "verdict": "no clear change",
+      "cycle_verdict": "not judged, load",
+      "instructions_per_command": {
+        "base": 13994.380116462708,
+        "head": 14031.165267944336,
+        "change_percent": 0.26285659797360417,
+        "noise_percent": 3.0170829291047947,
+        "p_value": 0.9714285714285714
+      },
+      "cycles_per_command": {
+        "base": 6736.432427406311,
+        "head": 7263.61909866333,
+        "change_percent": 7.825903056820227,
+        "noise_percent": 9.507305927026243,
+        "p_value": 0.02857142857142857
+      },
+      "iops": {
+        "base": 102487.46338925,
+        "head": 98040.14703949999,
+        "change_percent": -4.339375961388548,
+        "noise_percent": 6.682614667397805,
+        "p_value": 0.02857142857142857
+      },
+      "samples": {
+        "base": [
+          {
+            "commands": 262144,
+            "instructions": 14136.267478942871,
+            "cycles": 6425.566070556641,
+            "iops": 103369.085174
+          },
+          {
+            "commands": 262144,
+            "instructions": 14029.799663543701,
+            "cycles": 6855.068004608154,
+            "iops": 101174.835971
+          },
+          {
+            "commands": 262144,
+            "instructions": 13714.045425415039,
+            "cycles": 7066.019309997559,
+            "iops": 102240.24961
+          },
+          {
+            "commands": 262144,
+            "instructions": 14097.407897949219,
+            "cycles": 6599.076324462891,
+            "iops": 103165.682802
+          }
+        ],
+        "head": [
+          {
+            "commands": 262144,
+            "instructions": 14070.75885772705,
+            "cycles": 7524.759662628174,
+            "iops": 93656.305824
+          },
+          {
+            "commands": 262144,
+            "instructions": 14020.19372177124,
+            "cycles": 7080.583030700684,
+            "iops": 98773.17257
+          },
+          {
+            "commands": 262144,
+            "instructions": 14021.99003982544,
+            "cycles": 7149.260047912598,
+            "iops": 100207.95107
+          },
+          {
+            "commands": 262144,
+            "instructions": 14011.718452453613,
+            "cycles": 7299.873653411865,
+            "iops": 99523.158694
+          }
+        ]
+      }
+    },
+    "randwrite-4k-qd1": {
+      "verdict": "regressed",
+      "cycle_verdict": "not judged, load",
+      "instructions_per_command": {
+        "base": 15121.027988433838,
+        "head": 15192.066986083984,
+        "change_percent": 0.46980269929057794,
+        "noise_percent": 0.0009787363347941009,
+        "p_value": 0.02857142857142857
+      },
+      "cycles_per_command": {
+        "base": 10642.30183506012,
+        "head": 10720.54409790039,
+        "change_percent": 0.7352005614284396,
+        "noise_percent": 2.9579965722768216,
+        "p_value": 0.34285714285714286
+      },
+      "iops": {
+        "base": 23830.892921,
+        "head": 23411.94322225,
+        "change_percent": -1.7580109152385837,
+        "noise_percent": 21.36356620323551,
+        "p_value": 0.7714285714285715
+      },
+      "samples": {
+        "base": [
+          {
+            "commands": 262144,
+            "instructions": 15120.927799224854,
+            "cycles": 10861.527725219727,
+            "iops": 20424.152707
+          },
+          {
+            "commands": 262144,
+            "instructions": 15121.07579421997,
+            "cycles": 10594.788913726807,
+            "iops": 25515.281293
+          },
+          {
+            "commands": 262144,
+            "instructions": 15121.039539337158,
+            "cycles": 10546.728801727295,
+            "iops": 25485.514291
+          },
+          {
+            "commands": 262144,
+            "instructions": 15121.06882095337,
+            "cycles": 10566.16189956665,
+            "iops": 23898.623393
+          }
+        ],
+        "head": [
+          {
+            "commands": 262144,
+            "instructions": 15192.067440032959,
+            "cycles": 10748.467292785645,
+            "iops": 23297.547103
+          },
+          {
+            "commands": 262144,
+            "instructions": 15192.093360900879,
+            "cycles": 10671.732273101807,
+            "iops": 25230.413859
+          },
+          {
+            "commands": 262144,
+            "instructions": 15192.093551635742,
+            "cycles": 10708.061557769775,
+            "iops": 23424.537575
+          },
+          {
+            "commands": 262144,
+            "instructions": 15192.013591766357,
+            "cycles": 10753.915267944336,
+            "iops": 21695.274352
+          }
+        ]
+      }
+    },
+    "randwrite-4k-qd32": {
+      "verdict": "no clear change",
+      "cycle_verdict": "not judged, load",
+      "instructions_per_command": {
+        "base": 15079.380312919617,
+        "head": 15097.324135780334,
+        "change_percent": 0.11899575770593085,
+        "noise_percent": 0.6567883553180571,
+        "p_value": 0.5142857142857142
+      },
+      "cycles_per_command": {
+        "base": 7760.421266555786,
+        "head": 7671.277477264404,
+        "change_percent": -1.1486978120060942,
+        "noise_percent": 2.3227314938885324,
+        "p_value": 0.14285714285714285
+      },
+      "iops": {
+        "base": 89133.4294975,
+        "head": 91498.61888325,
+        "change_percent": 2.6535379588601415,
+        "noise_percent": 12.97275654621179,
+        "p_value": 0.4857142857142857
+      },
+      "samples": {
+        "base": [
+          {
+            "commands": 262144,
+            "instructions": 15124.809986114502,
+            "cycles": 7821.157344818115,
+            "iops": 81461.777502
+          },
+          {
+            "commands": 262144,
+            "instructions": 15050.014225006104,
+            "cycles": 7716.190452575684,
+            "iops": 93024.840312
+          },
+          {
+            "commands": 262144,
+            "instructions": 15064.972164154053,
+            "cycles": 7770.408935546875,
+            "iops": 91371.209481
+          },
+          {
+            "commands": 262144,
+            "instructions": 15077.724876403809,
+            "cycles": 7733.928333282471,
+            "iops": 90675.890695
+          }
+        ],
+        "head": [
+          {
+            "commands": 262144,
+            "instructions": 15079.851531982422,
+            "cycles": 7656.38911819458,
+            "iops": 93958.422939
+          },
+          {
+            "commands": 262144,
+            "instructions": 15075.865020751953,
+            "cycles": 7716.975547790527,
+            "iops": 92271.735304
+          },
+          {
+            "commands": 262144,
+            "instructions": 15067.211261749268,
+            "cycles": 7566.781032562256,
+            "iops": 93589.432346
+          },
+          {
+            "commands": 262144,
+            "instructions": 15166.368728637695,
+            "cycles": 7744.964210510254,
+            "iops": 86174.884944
+          }
+        ]
+      }
+    },
+    "read-256k-qd32": {
+      "verdict": "no clear change",
+      "cycle_verdict": "shown only",
+      "instructions_per_command": {
+        "base": 14647.889144897461,
+        "head": 15066.270314534506,
+        "change_percent": 2.8562557068694483,
+        "noise_percent": 7.238822900725972,
+        "p_value": 0.2571428571428571
+      },
+      "cycles_per_command": {
+        "base": 39613.47280883789,
+        "head": 40237.18212381999,
+        "change_percent": 1.5744878465766554,
+        "noise_percent": 15.70547433536429,
+        "p_value": 0.7714285714285715
+      },
+      "iops": {
+        "base": 14604.09619525,
+        "head": 14779.224218,
+        "change_percent": 1.1991705642623751,
+        "noise_percent": 7.247487352519159,
+        "p_value": 0.5428571428571428
+      },
+      "samples": {
+        "base": [
+          {
+            "commands": 49152,
+            "instructions": 15165.763488769531,
+            "cycles": 40963.89565022787,
+            "iops": 14524.822695
+          },
+          {
+            "commands": 49152,
+            "instructions": 14433.294759114584,
+            "cycles": 36086.476053873695,
+            "iops": 15040.391677
+          },
+          {
+            "commands": 49152,
+            "instructions": 14193.651672363281,
+            "cycles": 39095.55967203776,
+            "iops": 14698.564593
+          },
+          {
+            "commands": 49152,
+            "instructions": 14798.846659342447,
+            "cycles": 42307.95985921224,
+            "iops": 14152.605816
+          }
+        ],
+        "head": [
+          {
+            "commands": 49152,
+            "instructions": 15658.118591308594,
+            "cycles": 38689.86210123698,
+            "iops": 15264.596273
+          },
+          {
+            "commands": 49152,
+            "instructions": 14567.497965494791,
+            "cycles": 38799.347493489586,
+            "iops": 14809.279904
+          },
+          {
+            "commands": 49152,
+            "instructions": 14585.63124593099,
+            "cycles": 39946.86842854818,
+            "iops": 14849.546828
+          },
+          {
+            "commands": 49152,
+            "instructions": 15453.833455403646,
+            "cycles": 43512.65047200521,
+            "iops": 14193.473867
+          }
+        ]
+      }
+    },
+    "write-256k-qd32": {
+      "verdict": "no clear change",
+      "cycle_verdict": "shown only",
+      "instructions_per_command": {
+        "base": 18628.88348897298,
+        "head": 18567.637430826824,
+        "change_percent": -0.32876934456329554,
+        "noise_percent": 8.90597561897172,
+        "p_value": 0.8857142857142857
+      },
+      "cycles_per_command": {
+        "base": 39871.28060913086,
+        "head": 39255.39773050944,
+        "change_percent": -1.5446779466631422,
+        "noise_percent": 17.7743155300793,
+        "p_value": 0.8
+      },
+      "iops": {
+        "base": 16231.3933025,
+        "head": 16680.23885075,
+        "change_percent": 2.7652927871624433,
+        "noise_percent": 10.899611832629986,
+        "p_value": 0.37142857142857144
+      },
+      "samples": {
+        "base": [
+          {
+            "commands": 49152,
+            "instructions": 18587.394185384113,
+            "cycles": 40200.207987467445,
+            "iops": 16099.574189
+          },
+          {
+            "commands": 49152,
+            "instructions": 18564.001017252605,
+            "cycles": 38409.863708496094,
+            "iops": 16972.375691
+          },
+          {
+            "commands": 49152,
+            "instructions": 17852.527465820312,
+            "cycles": 37109.22696940104,
+            "iops": 16650.406504
+          },
+          {
+            "commands": 49152,
+            "instructions": 19511.611287434895,
+            "cycles": 43765.82377115885,
+            "iops": 15203.216826
+          }
+        ],
+        "head": [
+          {
+            "commands": 49152,
+            "instructions": 17532.51904296875,
+            "cycles": 35506.68686930338,
+            "iops": 16815.600411
+          },
+          {
+            "commands": 49152,
+            "instructions": 18822.9839070638,
+            "cycles": 40041.386250813805,
+            "iops": 17007.612457
+          },
+          {
+            "commands": 49152,
+            "instructions": 18758.811747233074,
+            "cycles": 38989.45267740885,
+            "iops": 16855.967078
+          },
+          {
+            "commands": 49152,
+            "instructions": 19156.235026041668,
+            "cycles": 42484.06512451172,
+            "iops": 16041.775457
+          }
+        ]
+      }
+    }
+  },
+  "loads": [
+    3.86328125,
+    3.607421875,
+    3.25390625,
+    2.87109375,
+    2.55078125,
+    2.04736328125,
+    2.22314453125,
+    2.4453125
+  ],
+  "rerun": null,
+  "profiles": {
+    "randread-4k-qd1": [
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::apply_scsi",
+        "base": 134.86262718057634,
+        "head": 45.14649504327774
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::plan_arrival",
+        "base": 303.1198096630096,
+        "head": 379.23055836353296
+      },
+      {
+        "symbol": "riscsi_server::target::thread::poll_turn::<false>::{closure#0}",
+        "base": 1972.8475747558593,
+        "head": 1924.530588702011
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::dispatch",
+        "base": 345.505206776905,
+        "head": 390.83965708894726
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::sync_nop",
+        "base": 69.35792255001068,
+        "head": 108.35158810386658
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::take_scsi_into",
+        "base": 828.4418526806833,
+        "head": 862.9430052557946
+      },
+      {
+        "symbol": "<uring::runtime::IORing>::poll_task",
+        "base": 400.7346636222839,
+        "head": 434.6962522738457
+      },
+      {
+        "symbol": "<uring::runtime::task::Spawned<riscsi_server::target::thread::spawn_connections::{closure#1}> as core::future::future::Future>::poll",
+        "base": 305.6886216093063,
+        "head": 277.3284695515633
+      },
+      {
+        "symbol": "0xffffffffa6e00080",
+        "base": 408.441099461174,
+        "head": 435.986152132225
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::start_command",
+        "base": 276.1472842268944,
+        "head": 250.2405725255966
+      },
+      {
+        "symbol": "riscsi_server::target::ffp::medium",
+        "base": 68.07351657686235,
+        "head": 43.85659518489838
+      },
+      {
+        "symbol": "core::ptr::drop_glue::<<riscsi_server::target::thread::TargetThreadState>::launch_medium::{closure#0}>",
+        "base": 0.0,
+        "head": 21.92829759244919
+      },
+      {
+        "symbol": "<uring::runtime::IORing>::read_at",
+        "base": 134.86262718057634,
+        "head": 113.51118753738403
+      },
+      {
+        "symbol": "__rustc::__rdl_alloc",
+        "base": 19.26608959722519,
+        "head": 0.0
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::accept_pdu",
+        "base": 98.89925993242265,
+        "head": 79.97379121952058
+      }
+    ],
+    "randwrite-4k-qd1": [
+      {
+        "symbol": "riscsi_server::target::thread::poll_turn::<false>::{closure#0}",
+        "base": 2602.328916809464,
+        "head": 2664.688549359131
+      },
+      {
+        "symbol": "malloc",
+        "base": 140.6255602924347,
+        "head": 186.862423928833
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::deliver_pdu",
+        "base": 595.7685027442932,
+        "head": 554.5104449920653
+      },
+      {
+        "symbol": "uring::runtime::task::wake_clone",
+        "base": 143.64976589012144,
+        "head": 104.82526220397949
+      },
+      {
+        "symbol": "<uring::ring::RingCore>::take_result",
+        "base": 627.5226615200044,
+        "head": 589.4521990600585
+      },
+      {
+        "symbol": "core::ptr::drop_glue::<<riscsi_server::target::thread::TargetThreadState>::launch_medium::{closure#0}>",
+        "base": 0.0,
+        "head": 37.98016746520996
+      },
+      {
+        "symbol": "riscsi_scsi::cdb::parse_cdb",
+        "base": 204.13387784385682,
+        "head": 170.15115024414064
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::accept_pdu",
+        "base": 178.42813026351928,
+        "head": 147.36304976501464
+      },
+      {
+        "symbol": "__memmove_avx_unaligned_erms",
+        "base": 613.9137363304137,
+        "head": 644.143640209961
+      },
+      {
+        "symbol": "<uring::runtime::op::OpCore>::poll_core",
+        "base": 825.6081281684876,
+        "head": 799.1027234680175
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::dispatch",
+        "base": 515.6270544055939,
+        "head": 490.7037636505127
+      },
+      {
+        "symbol": "__rustc::__rdl_alloc",
+        "base": 0.0,
+        "head": 24.307307177734373
+      },
+      {
+        "symbol": "<uring::runtime::task::Spawned<riscsi_server::target::thread::spawn_connections::{closure#1}> as core::future::future::Future>::poll",
+        "base": 361.3925689235688,
+        "head": 337.2638870910645
+      },
+      {
+        "symbol": "<riscsi_server::target::thread::TargetThreadState>::apply_scsi",
+        "base": 130.04084070053102,
+        "head": 107.86367560119628
+      },
+      {
+        "symbol": "<uring::ring::RingCore>::enter",
+        "base": 175.4039246658325,
+        "head": 197.4968708190918
+      }
+    ]
+  }
+}

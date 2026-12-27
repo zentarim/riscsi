@@ -1,0 +1,10 @@
+# One sequential write of the image so later reads hit allocated data.
+[fill-256k]
+ioengine=libiscsi
+filename=__ISCSI_FILENAME__
+rw=write
+bs=256k
+iodepth=32
+numjobs=1
+size=__FILL_BYTES__
+group_reporting=1

@@ -1,0 +1,7 @@
+# Standard INQUIRY claims SAM-3, iSCSI, SPC-3 and SBC-3
+
+Standard INQUIRY data is 74 bytes, through the last of its eight VERSION DESCRIPTOR fields (SPC-3 6.4.2), and its ADDITIONAL LENGTH is 69. A data LUN, with a medium or without, claims SAM-3 (0060h), iSCSI, SPC-3 (0300h) and SBC-3 (04C0h), each with no version claimed, in the order SPC-3 6.4.2 recommends: architecture model, transport protocol, SPC, then the device type's command set. LUN 0, a storage array controller that implements no SCC-2 command (ADR-0017), and a LUN number with no logical unit claim the first three. The other slots are zero.
+
+The VERSION field is 05h, SPC-3, so the descriptors claim SAM-3 and SPC-3 beside it. riscsi claims SBC-3 rather than SBC-4 although it follows some SBC-4 rules, such as refusing WRITE ATOMIC (16): libiscsi's `iscsi-test-cu` takes a device for SBC-3 only from an SBC-3 descriptor (04C0h, 04C3h, 04C5h or 04C8h), and without one its `SCSI.Inquiry.BlockLimits` fails on a Block Limits page of the SBC-3 length. tgt claims SBC-3, iSCSI and SPC-3 too. QEMU's scsi-disk claims none.
+
+The iSCSI descriptor is 0960h plus the `iSCSIProtocolLevel` the asking Session agreed, as RFC 7144 4.2 requires of a target that returns one. riscsi's level is 1 (ADR-0011), so a Session whose initiator sends no key, as libiscsi sends none, gets the RFC default 1 and sees 0961h, and one that offers 0 sees 0960h. The key is leading only, so the leading login sets it for every Connection of the Session. Standard INQUIRY data therefore differs between I_T nexuses in this field alone.

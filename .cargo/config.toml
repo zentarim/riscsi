@@ -1,0 +1,12 @@
+[env]
+# Memcheck flags for `cargo valgrind test`, so that a bare run and
+# `make unit-test` check the same way. Full leak search. Fail on
+# definite/indirect/possible only (not still-reachable — Valgrind FAQ:
+# "probably ok"; Rust std keeps process-lifetime allocations).
+# show-leak-kinds must match: cargo-valgrind treats any reported leak XML as
+# failure. See: https://valgrind.org/docs/manual/faq.html#faq.deflost
+# cargo-valgrind still applies its Rust std suppressions; project ones live in
+# valgrind.supp, which match on the test function's frame, so the stack must
+# be deep enough to reach it. Cargo runs a test binary in its package root,
+# and every member sits one directory below the workspace root.
+VALGRINDFLAGS = "--num-callers=40 --leak-check=full --show-leak-kinds=definite,indirect,possible --errors-for-leak-kinds=definite,indirect,possible --suppressions=../valgrind.supp"

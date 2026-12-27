@@ -1,0 +1,37 @@
+[workspace]
+members = [
+    "riscsi-control",
+    "riscsi-iscsi",
+    "riscsi-scsi",
+    "riscsi-blockdev",
+    "riscsi-qcow2",
+    "riscsi-server",
+    "uring",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+tokio = { version = "1.53.1", features = ["full"] }
+libc = "0.2.189"
+log = "0.4.33"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+clap = { version = "4.6.4", features = ["derive"] }
+clap_mangen = "0.3.4"
+env_logger = "0.11.11"
+thiserror = "2.0.19"
+anyhow = "1.0.104"
+io-uring = "=0.7.13"
+slab = "0.4.12"
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+trim-paths = "object"

@@ -1,0 +1,22 @@
+[package]
+name = "riscsi-blockdev"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "riscsi_blockdev"
+
+[features]
+test-util = []
+
+[dependencies]
+libc.workspace = true
+log.workspace = true
+riscsi-qcow2 = { path = "../riscsi-qcow2" }
+uring = { path = "../uring" }
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+riscsi-qcow2 = { path = "../riscsi-qcow2", features = ["test-util"] }

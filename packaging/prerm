@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+	systemctl stop riscsi-server.service || true
+fi
+
+if command -v py3clean >/dev/null 2>&1; then
+	py3clean -p riscsi
+else
+	rm -rf /usr/lib/python3/dist-packages/riscsi_cmd/__pycache__
+fi

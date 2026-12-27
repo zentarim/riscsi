@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = configure ]; then
+	# The service user, which stays on remove and purge (ADR-0108).
+	systemd-sysusers riscsi.conf
+	py3compile -p riscsi
+fi
+
+# Load the unit, but neither enable nor start nor restart it (ADR-0108).
+if [ -d /run/systemd/system ]; then
+	systemctl daemon-reload || true
+fi

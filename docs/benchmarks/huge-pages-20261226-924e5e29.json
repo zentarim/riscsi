@@ -1,0 +1,4442 @@
+{
+ "loopback": {
+  "today": [
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.71923828125
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 12289.9203,
+        "mib_per_second": 48.007500648498535,
+        "latency_mean_us": 80.844021519,
+        "latency_p99_us": 173.056,
+        "cpu_us_per_command": 21.24786376953125,
+        "loop_us_per_command": 21.24786376953125,
+        "loop_user_us_per_command": 2.0599365234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.443069458008,
+        "cycles": 3425.1356201171875,
+        "idle_rss_kib": 13704,
+        "peak_rss_kib": 13928,
+        "anon_kib": 8860,
+        "machine_us_per_command": 40.66467285157582
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 124533.966746,
+        "mib_per_second": 486.46080684661865,
+        "latency_mean_us": 241.593987831,
+        "latency_p99_us": 333.824,
+        "cpu_us_per_command": 7.972717285156251,
+        "loop_us_per_command": 7.972717285156251,
+        "loop_user_us_per_command": 1.2969970703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6120.67004776001,
+        "cycles": 2352.1163902282715,
+        "idle_rss_kib": 13684,
+        "peak_rss_kib": 13968,
+        "anon_kib": 8868,
+        "machine_us_per_command": 19.91271972656694
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 18522.150781,
+        "mib_per_second": 72.35215091705322,
+        "latency_mean_us": 53.451895374,
+        "latency_p99_us": 67.072,
+        "cpu_us_per_command": 21.209716796875004,
+        "loop_us_per_command": 21.17156982421875,
+        "loop_user_us_per_command": 3.0517578125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.038146972656252574,
+        "worker_threads": 0,
+        "instructions": 7584.009605407715,
+        "cycles": 6219.34757232666,
+        "idle_rss_kib": 13684,
+        "peak_rss_kib": 14076,
+        "anon_kib": 8864,
+        "machine_us_per_command": 43.411254882830264
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 111931.682323,
+        "mib_per_second": 437.23313331604004,
+        "latency_mean_us": 185.507029129,
+        "latency_p99_us": 321.536,
+        "cpu_us_per_command": 8.850097656250002,
+        "loop_us_per_command": 8.88824462890625,
+        "loop_user_us_per_command": 2.25067138671875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": -0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6831.37117767334,
+        "cycles": 4986.515636444092,
+        "idle_rss_kib": 13664,
+        "peak_rss_kib": 14088,
+        "anon_kib": 8872,
+        "machine_us_per_command": 27.04620361332344
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27337.041157,
+        "mib_per_second": 1708.5650720596313,
+        "latency_mean_us": 1167.521153198,
+        "latency_p99_us": 1662.976,
+        "cpu_us_per_command": 36.417643229166664,
+        "loop_us_per_command": 36.468505859375,
+        "loop_user_us_per_command": 1.4750162760416667,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": -0.05086263020833225,
+        "worker_threads": 0,
+        "instructions": 7273.290008544922,
+        "cycles": 3071.2787729899087,
+        "idle_rss_kib": 13680,
+        "peak_rss_kib": 14076,
+        "anon_kib": 8868,
+        "machine_us_per_command": 102.69165039063684
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6895.622896,
+        "mib_per_second": 1723.9057235717773,
+        "latency_mean_us": 4637.205488627,
+        "latency_p99_us": 5275.648,
+        "cpu_us_per_command": 126.74967447916667,
+        "loop_us_per_command": 126.74967447916667,
+        "loop_user_us_per_command": 2.8483072916666665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 13119.833129882812,
+        "cycles": 5842.900065104167,
+        "idle_rss_kib": 13728,
+        "peak_rss_kib": 14120,
+        "anon_kib": 8872,
+        "machine_us_per_command": 373.73860677103465
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.20068359375
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 11987.013581,
+        "mib_per_second": 46.8242712020874,
+        "latency_mean_us": 82.90378812,
+        "latency_p99_us": 179.2,
+        "cpu_us_per_command": 21.514892578125004,
+        "loop_us_per_command": 21.514892578125004,
+        "loop_user_us_per_command": 2.0599365234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.443378448486,
+        "cycles": 3436.1049423217773,
+        "idle_rss_kib": 13712,
+        "peak_rss_kib": 13932,
+        "anon_kib": 8864,
+        "machine_us_per_command": 42.19055175780362
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 123828.058573,
+        "mib_per_second": 483.7033529281616,
+        "latency_mean_us": 243.302133392,
+        "latency_p99_us": 342.016,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 1.10626220703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6120.827350616455,
+        "cycles": 2372.1976890563965,
+        "idle_rss_kib": 13688,
+        "peak_rss_kib": 14172,
+        "anon_kib": 8872,
+        "machine_us_per_command": 19.874572753875164
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 16686.441757,
+        "mib_per_second": 65.18141269683838,
+        "latency_mean_us": 59.387501522,
+        "latency_p99_us": 91.648,
+        "cpu_us_per_command": 23.30780029296875,
+        "loop_us_per_command": 23.30780029296875,
+        "loop_user_us_per_command": 3.47137451171875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7509.0250816345215,
+        "cycles": 6498.111000061035,
+        "idle_rss_kib": 13676,
+        "peak_rss_kib": 14160,
+        "anon_kib": 8864,
+        "machine_us_per_command": 47.72186279294877
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 100131.398014,
+        "mib_per_second": 391.13827323913574,
+        "latency_mean_us": 199.840906231,
+        "latency_p99_us": 370.688,
+        "cpu_us_per_command": 9.651184082031252,
+        "loop_us_per_command": 9.651184082031252,
+        "loop_user_us_per_command": 2.0599365234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7156.268115997314,
+        "cycles": 4794.347202301025,
+        "idle_rss_kib": 13756,
+        "peak_rss_kib": 14084,
+        "anon_kib": 8872,
+        "machine_us_per_command": 28.686523437515543
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 26789.480856,
+        "mib_per_second": 1674.342553138733,
+        "latency_mean_us": 1191.46798144,
+        "latency_p99_us": 1646.592,
+        "cpu_us_per_command": 36.977132161458336,
+        "loop_us_per_command": 36.977132161458336,
+        "loop_user_us_per_command": 1.4241536458333333,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7480.392888387044,
+        "cycles": 3123.2785288492837,
+        "idle_rss_kib": 13612,
+        "peak_rss_kib": 13852,
+        "anon_kib": 8868,
+        "machine_us_per_command": 103.91235351558947
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6736.842105,
+        "mib_per_second": 1684.2105255126953,
+        "latency_mean_us": 4747.145038778,
+        "latency_p99_us": 5275.648,
+        "cpu_us_per_command": 127.76692708333333,
+        "loop_us_per_command": 127.76692708333333,
+        "loop_user_us_per_command": 2.8483072916666665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 13265.418701171875,
+        "cycles": 5986.321065266927,
+        "idle_rss_kib": 13656,
+        "peak_rss_kib": 14076,
+        "anon_kib": 8872,
+        "machine_us_per_command": 376.7903645831202
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.51806640625
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 11854.210003,
+        "mib_per_second": 46.30550765991211,
+        "latency_mean_us": 83.843650352,
+        "latency_p99_us": 173.056,
+        "cpu_us_per_command": 21.70562744140625,
+        "loop_us_per_command": 21.70562744140625,
+        "loop_user_us_per_command": 2.02178955078125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.443202972412,
+        "cycles": 3460.279026031494,
+        "idle_rss_kib": 13644,
+        "peak_rss_kib": 13936,
+        "anon_kib": 8864,
+        "machine_us_per_command": 39.90173339846193
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 123945.153664,
+        "mib_per_second": 484.160756111145,
+        "latency_mean_us": 243.02361134,
+        "latency_p99_us": 342.016,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 1.18255615234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6124.223026275635,
+        "cycles": 2369.2644538879395,
+        "idle_rss_kib": 13680,
+        "peak_rss_kib": 13880,
+        "anon_kib": 8868,
+        "machine_us_per_command": 19.37866210938166
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 17255.397578,
+        "mib_per_second": 67.40389633178711,
+        "latency_mean_us": 57.414899307,
+        "latency_p99_us": 89.6,
+        "cpu_us_per_command": 22.735595703125,
+        "loop_us_per_command": 22.735595703125,
+        "loop_user_us_per_command": 3.62396240234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7427.0725021362305,
+        "cycles": 6606.131313323975,
+        "idle_rss_kib": 13648,
+        "peak_rss_kib": 14064,
+        "anon_kib": 8868,
+        "machine_us_per_command": 47.0352172851074
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 113041.828374,
+        "mib_per_second": 441.56964206695557,
+        "latency_mean_us": 184.264148743,
+        "latency_p99_us": 325.632,
+        "cpu_us_per_command": 8.773803710937502,
+        "loop_us_per_command": 8.73565673828125,
+        "loop_user_us_per_command": 2.25067138671875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 6816.265228271484,
+        "cycles": 5056.423141479492,
+        "idle_rss_kib": 13744,
+        "peak_rss_kib": 14104,
+        "anon_kib": 8868,
+        "machine_us_per_command": 27.198791503868502
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 26511.326861,
+        "mib_per_second": 1656.9579286575317,
+        "latency_mean_us": 1204.350090673,
+        "latency_p99_us": 1646.592,
+        "cpu_us_per_command": 37.282307942708336,
+        "loop_us_per_command": 37.282307942708336,
+        "loop_user_us_per_command": 1.6276041666666667,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7563.725102742513,
+        "cycles": 3291.91769917806,
+        "idle_rss_kib": 13692,
+        "peak_rss_kib": 14088,
+        "anon_kib": 8872,
+        "machine_us_per_command": 104.72615559894057
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6655.653351,
+        "mib_per_second": 1663.9133377075195,
+        "latency_mean_us": 4804.842583679,
+        "latency_p99_us": 5406.72,
+        "cpu_us_per_command": 127.76692708333333,
+        "loop_us_per_command": 127.36002604166667,
+        "loop_user_us_per_command": 3.0517578125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.40690104166667607,
+        "worker_threads": 0,
+        "instructions": 13320.531188964844,
+        "cycles": 5938.261311848958,
+        "idle_rss_kib": 13832,
+        "peak_rss_kib": 14232,
+        "anon_kib": 8872,
+        "machine_us_per_command": 371.0937500001066
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.26513671875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 12468.797565,
+        "mib_per_second": 48.70623970031738,
+        "latency_mean_us": 79.687759338,
+        "latency_p99_us": 129.536,
+        "cpu_us_per_command": 21.17156982421875,
+        "loop_us_per_command": 21.17156982421875,
+        "loop_user_us_per_command": 2.09808349609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.443489074707,
+        "cycles": 3466.750907897949,
+        "idle_rss_kib": 13536,
+        "peak_rss_kib": 13948,
+        "anon_kib": 8868,
+        "machine_us_per_command": 43.25866699217418
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 123945.153664,
+        "mib_per_second": 484.160756111145,
+        "latency_mean_us": 242.980012035,
+        "latency_p99_us": 342.016,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 1.33514404296875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6121.8049964904785,
+        "cycles": 2355.623275756836,
+        "idle_rss_kib": 13584,
+        "peak_rss_kib": 13916,
+        "anon_kib": 8876,
+        "machine_us_per_command": 19.18792724608931
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 17452.996005,
+        "mib_per_second": 68.17576503753662,
+        "latency_mean_us": 56.748122974,
+        "latency_p99_us": 96.768,
+        "cpu_us_per_command": 22.27783203125,
+        "loop_us_per_command": 22.31597900390625,
+        "loop_user_us_per_command": 3.39508056640625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": -0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 7510.160587310791,
+        "cycles": 6473.813575744629,
+        "idle_rss_kib": 13784,
+        "peak_rss_kib": 14256,
+        "anon_kib": 8864,
+        "machine_us_per_command": 46.348571777321546
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 103491.512041,
+        "mib_per_second": 404.2637186050415,
+        "latency_mean_us": 195.419857609,
+        "latency_p99_us": 354.304,
+        "cpu_us_per_command": 9.460449218750002,
+        "loop_us_per_command": 9.42230224609375,
+        "loop_user_us_per_command": 2.0599365234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 7051.192283630371,
+        "cycles": 4821.136318206787,
+        "idle_rss_kib": 13680,
+        "peak_rss_kib": 14076,
+        "anon_kib": 8872,
+        "machine_us_per_command": 28.991699218772204
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27212.179931,
+        "mib_per_second": 1700.7612447738647,
+        "latency_mean_us": 1172.931571431,
+        "latency_p99_us": 1646.592,
+        "cpu_us_per_command": 36.468505859375,
+        "loop_us_per_command": 36.417643229166664,
+        "loop_user_us_per_command": 1.4241536458333333,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.05086263020833225,
+        "worker_threads": 0,
+        "instructions": 7357.668553670247,
+        "cycles": 3063.335947672526,
+        "idle_rss_kib": 13676,
+        "peak_rss_kib": 13972,
+        "anon_kib": 8872,
+        "machine_us_per_command": 103.0476888020567
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6869.601677,
+        "mib_per_second": 1717.4004192352295,
+        "latency_mean_us": 4655.256997498,
+        "latency_p99_us": 5210.112,
+        "cpu_us_per_command": 126.13932291666667,
+        "loop_us_per_command": 126.13932291666667,
+        "loop_user_us_per_command": 3.0517578125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 13150.144734700521,
+        "cycles": 5963.466410319011,
+        "idle_rss_kib": 13804,
+        "peak_rss_kib": 14072,
+        "anon_kib": 8872,
+        "machine_us_per_command": 371.7041015622869
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.224609375
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 11918.886969,
+        "mib_per_second": 46.558152198791504,
+        "latency_mean_us": 83.384696007,
+        "latency_p99_us": 125.44,
+        "cpu_us_per_command": 21.514892578125004,
+        "loop_us_per_command": 21.514892578125004,
+        "loop_user_us_per_command": 2.09808349609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.443153381348,
+        "cycles": 3429.60152053833,
+        "idle_rss_kib": 13656,
+        "peak_rss_kib": 13952,
+        "anon_kib": 8860,
+        "machine_us_per_command": 39.10064697265625
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 123361.882353,
+        "mib_per_second": 481.8823528289795,
+        "latency_mean_us": 244.334464024,
+        "latency_p99_us": 342.016,
+        "cpu_us_per_command": 8.049011230468752,
+        "loop_us_per_command": 8.049011230468752,
+        "loop_user_us_per_command": 1.25885009765625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6117.032726287842,
+        "cycles": 2335.874870300293,
+        "idle_rss_kib": 13696,
+        "peak_rss_kib": 14128,
+        "anon_kib": 8872,
+        "machine_us_per_command": 19.073486328125
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 16961.759948,
+        "mib_per_second": 66.25687408447266,
+        "latency_mean_us": 58.415846478,
+        "latency_p99_us": 88.576,
+        "cpu_us_per_command": 22.85003662109375,
+        "loop_us_per_command": 22.8118896484375,
+        "loop_user_us_per_command": 3.62396240234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 7498.464298248291,
+        "cycles": 6605.679790496826,
+        "idle_rss_kib": 13776,
+        "peak_rss_kib": 14188,
+        "anon_kib": 8868,
+        "machine_us_per_command": 46.50115966797763
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 108189.847297,
+        "mib_per_second": 422.61659049987793,
+        "latency_mean_us": 210.171295395,
+        "latency_p99_us": 415.744,
+        "cpu_us_per_command": 9.155273437500002,
+        "loop_us_per_command": 9.11712646484375,
+        "loop_user_us_per_command": 2.288818359375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 6797.870723724365,
+        "cycles": 4991.753128051758,
+        "idle_rss_kib": 13724,
+        "peak_rss_kib": 14040,
+        "anon_kib": 8872,
+        "machine_us_per_command": 28.114318847638486
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27310.459786,
+        "mib_per_second": 1706.903736114502,
+        "latency_mean_us": 1168.5831004890001,
+        "latency_p99_us": 1646.592,
+        "cpu_us_per_command": 36.31591796875001,
+        "loop_us_per_command": 36.31591796875,
+        "loop_user_us_per_command": 1.52587890625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 4.517509052022935e-15,
+        "worker_threads": 0,
+        "instructions": 7327.293991088867,
+        "cycles": 3065.3897094726562,
+        "idle_rss_kib": 13672,
+        "peak_rss_kib": 14156,
+        "anon_kib": 8868,
+        "machine_us_per_command": 103.40372721355055
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6898.526316,
+        "mib_per_second": 1724.6315784454346,
+        "latency_mean_us": 4635.593440592001,
+        "latency_p99_us": 5275.648,
+        "cpu_us_per_command": 126.13932291666667,
+        "loop_us_per_command": 126.13932291666667,
+        "loop_user_us_per_command": 2.6448567708333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 13079.204833984375,
+        "cycles": 5906.494140625,
+        "idle_rss_kib": 13664,
+        "peak_rss_kib": 14148,
+        "anon_kib": 8872,
+        "machine_us_per_command": 370.8902994793798
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.29931640625
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 12030.472694,
+        "mib_per_second": 46.99403381347656,
+        "latency_mean_us": 82.597699192,
+        "latency_p99_us": 181.248,
+        "cpu_us_per_command": 21.4385986328125,
+        "loop_us_per_command": 21.4385986328125,
+        "loop_user_us_per_command": 1.983642578125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.442779541016,
+        "cycles": 3478.2516746520996,
+        "idle_rss_kib": 13608,
+        "peak_rss_kib": 13964,
+        "anon_kib": 8868,
+        "machine_us_per_command": 39.672851562477796
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 124121.212121,
+        "mib_per_second": 484.84848403930664,
+        "latency_mean_us": 242.453611023,
+        "latency_p99_us": 342.016,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 1.220703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6123.614894866943,
+        "cycles": 2359.1624450683594,
+        "idle_rss_kib": 13552,
+        "peak_rss_kib": 13880,
+        "anon_kib": 8872,
+        "machine_us_per_command": 18.997192382796957
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 18257.696058,
+        "mib_per_second": 71.31912517547607,
+        "latency_mean_us": 54.240472954,
+        "latency_p99_us": 66.048,
+        "cpu_us_per_command": 21.209716796875004,
+        "loop_us_per_command": 21.209716796875004,
+        "loop_user_us_per_command": 3.204345703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7574.207706451416,
+        "cycles": 6262.89778137207,
+        "idle_rss_kib": 13660,
+        "peak_rss_kib": 13992,
+        "anon_kib": 8864,
+        "machine_us_per_command": 43.67828369139515
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 101724.485836,
+        "mib_per_second": 397.36127185821533,
+        "latency_mean_us": 196.39605589700002,
+        "latency_p99_us": 354.304,
+        "cpu_us_per_command": 9.6893310546875,
+        "loop_us_per_command": 9.6893310546875,
+        "loop_user_us_per_command": 2.25067138671875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7083.061416625977,
+        "cycles": 4832.980331420898,
+        "idle_rss_kib": 13684,
+        "peak_rss_kib": 14168,
+        "anon_kib": 8872,
+        "machine_us_per_command": 29.25872802733709
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27390.359432,
+        "mib_per_second": 1711.897463798523,
+        "latency_mean_us": 1165.332392787,
+        "latency_p99_us": 1662.976,
+        "cpu_us_per_command": 36.366780598958336,
+        "loop_us_per_command": 36.366780598958336,
+        "loop_user_us_per_command": 1.3224283854166667,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7261.948481241862,
+        "cycles": 3026.801111857096,
+        "idle_rss_kib": 13736,
+        "peak_rss_kib": 14156,
+        "anon_kib": 8872,
+        "machine_us_per_command": 102.33561197914298
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6913.080169,
+        "mib_per_second": 1728.2700414657593,
+        "latency_mean_us": 4626.030137858,
+        "latency_p99_us": 5341.184,
+        "cpu_us_per_command": 126.74967447916667,
+        "loop_us_per_command": 126.54622395833336,
+        "loop_user_us_per_command": 2.8483072916666665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.203450520833329,
+        "worker_threads": 0,
+        "instructions": 13094.21044921875,
+        "cycles": 5822.171875,
+        "idle_rss_kib": 13732,
+        "peak_rss_kib": 14152,
+        "anon_kib": 8872,
+        "machine_us_per_command": 367.2281901039298
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "huge": [
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.0888671875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 11897.789679,
+        "mib_per_second": 46.47574043273926,
+        "latency_mean_us": 83.528165054,
+        "latency_p99_us": 175.104,
+        "cpu_us_per_command": 21.55303955078125,
+        "loop_us_per_command": 21.55303955078125,
+        "loop_user_us_per_command": 2.2125244140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.433555603027,
+        "cycles": 3416.4968338012695,
+        "idle_rss_kib": 15496,
+        "peak_rss_kib": 16000,
+        "anon_kib": 10612,
+        "machine_us_per_command": 39.482116699240954
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 124297.771456,
+        "mib_per_second": 485.5381689071655,
+        "latency_mean_us": 242.305844944,
+        "latency_p99_us": 337.92,
+        "cpu_us_per_command": 7.972717285156249,
+        "loop_us_per_command": 7.972717285156249,
+        "loop_user_us_per_command": 1.25885009765625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6119.795124053955,
+        "cycles": 2408.3635444641113,
+        "idle_rss_kib": 15488,
+        "peak_rss_kib": 15984,
+        "anon_kib": 10624,
+        "machine_us_per_command": 18.95904541016069
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 16451.863939,
+        "mib_per_second": 64.26509284973145,
+        "latency_mean_us": 60.227959476,
+        "latency_p99_us": 104.96,
+        "cpu_us_per_command": 23.956298828125,
+        "loop_us_per_command": 23.956298828125,
+        "loop_user_us_per_command": 3.54766845703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7437.2621994018555,
+        "cycles": 6581.680038452148,
+        "idle_rss_kib": 15484,
+        "peak_rss_kib": 15856,
+        "anon_kib": 10620,
+        "machine_us_per_command": 47.76000976564055
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 109683.682008,
+        "mib_per_second": 428.4518823623657,
+        "latency_mean_us": 187.753360104,
+        "latency_p99_us": 333.824,
+        "cpu_us_per_command": 9.002685546875,
+        "loop_us_per_command": 9.002685546875,
+        "loop_user_us_per_command": 2.32696533203125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6882.2680587768555,
+        "cycles": 4995.885841369629,
+        "idle_rss_kib": 15568,
+        "peak_rss_kib": 16000,
+        "anon_kib": 10628,
+        "machine_us_per_command": 27.618408203089473
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27590.23295,
+        "mib_per_second": 1724.3895587921143,
+        "latency_mean_us": 1158.272588221,
+        "latency_p99_us": 1466.368,
+        "cpu_us_per_command": 33.315022786458336,
+        "loop_us_per_command": 33.315022786458336,
+        "loop_user_us_per_command": 2.0853678385416665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 9608.892232259115,
+        "cycles": 4513.316416422526,
+        "idle_rss_kib": 15512,
+        "peak_rss_kib": 15708,
+        "anon_kib": 10628,
+        "machine_us_per_command": 97.09676106769057
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6906.280736,
+        "mib_per_second": 1726.5701837539673,
+        "latency_mean_us": 4630.750562744,
+        "latency_p99_us": 5144.576,
+        "cpu_us_per_command": 94.40104166666667,
+        "loop_us_per_command": 94.40104166666667,
+        "loop_user_us_per_command": 2.8483072916666665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 13845.314534505209,
+        "cycles": 6461.746154785156,
+        "idle_rss_kib": 15440,
+        "peak_rss_kib": 15888,
+        "anon_kib": 10632,
+        "machine_us_per_command": 314.5345052084636
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.8701171875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 12135.172669,
+        "mib_per_second": 47.4030179977417,
+        "latency_mean_us": 81.89434938,
+        "latency_p99_us": 114.176,
+        "cpu_us_per_command": 21.66748046875,
+        "loop_us_per_command": 21.66748046875,
+        "loop_user_us_per_command": 2.13623046875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.43355178833,
+        "cycles": 3476.382122039795,
+        "idle_rss_kib": 15392,
+        "peak_rss_kib": 15824,
+        "anon_kib": 10616,
+        "machine_us_per_command": 37.2695922851718
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 123886.57845,
+        "mib_per_second": 483.93194675445557,
+        "latency_mean_us": 243.473922291,
+        "latency_p99_us": 342.016,
+        "cpu_us_per_command": 7.972717285156249,
+        "loop_us_per_command": 7.972717285156249,
+        "loop_user_us_per_command": 1.2969970703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6121.608425140381,
+        "cycles": 2403.550003051758,
+        "idle_rss_kib": 15444,
+        "peak_rss_kib": 15816,
+        "anon_kib": 10624,
+        "machine_us_per_command": 18.692016601540296
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 16814.881334,
+        "mib_per_second": 65.68312931060791,
+        "latency_mean_us": 58.928087334000004,
+        "latency_p99_us": 88.576,
+        "cpu_us_per_command": 22.62115478515625,
+        "loop_us_per_command": 22.62115478515625,
+        "loop_user_us_per_command": 3.54766845703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7495.506546020508,
+        "cycles": 6485.292106628418,
+        "idle_rss_kib": 15496,
+        "peak_rss_kib": 15840,
+        "anon_kib": 10616,
+        "machine_us_per_command": 46.997070312526645
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 103984.13328,
+        "mib_per_second": 406.18801975250244,
+        "latency_mean_us": 193.28702520800002,
+        "latency_p99_us": 354.304,
+        "cpu_us_per_command": 9.46044921875,
+        "loop_us_per_command": 9.42230224609375,
+        "loop_user_us_per_command": 2.09808349609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 7066.675445556641,
+        "cycles": 4782.1059646606445,
+        "idle_rss_kib": 15536,
+        "peak_rss_kib": 15876,
+        "anon_kib": 10624,
+        "machine_us_per_command": 28.381347656258882
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27609.605393,
+        "mib_per_second": 1725.6003370285034,
+        "latency_mean_us": 1157.371749385,
+        "latency_p99_us": 1466.368,
+        "cpu_us_per_command": 33.26416015625,
+        "loop_us_per_command": 33.213297526041664,
+        "loop_user_us_per_command": 2.3905436197916665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.05086263020833225,
+        "worker_threads": 0,
+        "instructions": 9642.271311442057,
+        "cycles": 4590.322011311849,
+        "idle_rss_kib": 15420,
+        "peak_rss_kib": 15888,
+        "anon_kib": 10624,
+        "machine_us_per_command": 103.35286458336886
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6922.816901,
+        "mib_per_second": 1730.7042245864868,
+        "latency_mean_us": 4619.486459595,
+        "latency_p99_us": 5079.04,
+        "cpu_us_per_command": 94.80794270833333,
+        "loop_us_per_command": 94.80794270833333,
+        "loop_user_us_per_command": 3.2552083333333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 13840.176005045572,
+        "cycles": 6447.8663330078125,
+        "idle_rss_kib": 15488,
+        "peak_rss_kib": 15924,
+        "anon_kib": 10628,
+        "machine_us_per_command": 316.9759114583689
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.9296875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 12441.5757,
+        "mib_per_second": 48.599905014038086,
+        "latency_mean_us": 79.860929707,
+        "latency_p99_us": 171.008,
+        "cpu_us_per_command": 21.09527587890625,
+        "loop_us_per_command": 21.05712890625,
+        "loop_user_us_per_command": 2.17437744140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.038146972656252574,
+        "worker_threads": 0,
+        "instructions": 6695.433898925781,
+        "cycles": 3410.291618347168,
+        "idle_rss_kib": 15488,
+        "peak_rss_kib": 15924,
+        "anon_kib": 10616,
+        "machine_us_per_command": 42.419433593732236
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 124003.784295,
+        "mib_per_second": 484.3897819519043,
+        "latency_mean_us": 242.74036634400002,
+        "latency_p99_us": 337.92,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 7.972717285156249,
+        "loop_user_us_per_command": 1.25885009765625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 6119.87423324585,
+        "cycles": 2369.9166526794434,
+        "idle_rss_kib": 15492,
+        "peak_rss_kib": 15900,
+        "anon_kib": 10624,
+        "machine_us_per_command": 18.806457519504605
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 17699.277564,
+        "mib_per_second": 69.13780212402344,
+        "latency_mean_us": 55.959412983,
+        "latency_p99_us": 78.336,
+        "cpu_us_per_command": 21.78192138671875,
+        "loop_us_per_command": 21.78192138671875,
+        "loop_user_us_per_command": 3.0517578125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7554.404529571533,
+        "cycles": 6409.685138702393,
+        "idle_rss_kib": 15520,
+        "peak_rss_kib": 15796,
+        "anon_kib": 10620,
+        "machine_us_per_command": 45.127868652350415
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 102721.003135,
+        "mib_per_second": 401.2539176940918,
+        "latency_mean_us": 195.750251972,
+        "latency_p99_us": 362.496,
+        "cpu_us_per_command": 9.57489013671875,
+        "loop_us_per_command": 9.57489013671875,
+        "loop_user_us_per_command": 2.02178955078125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7034.688823699951,
+        "cycles": 4778.347942352295,
+        "idle_rss_kib": 15508,
+        "peak_rss_kib": 15916,
+        "anon_kib": 10624,
+        "machine_us_per_command": 29.02984619140847
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27609.605393,
+        "mib_per_second": 1725.6003370285034,
+        "latency_mean_us": 1157.494998906,
+        "latency_p99_us": 1466.368,
+        "cpu_us_per_command": 33.213297526041664,
+        "loop_us_per_command": 33.213297526041664,
+        "loop_user_us_per_command": 2.0853678385416665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 9643.705368041992,
+        "cycles": 4510.493418375651,
+        "idle_rss_kib": 15428,
+        "peak_rss_kib": 15864,
+        "anon_kib": 10624,
+        "machine_us_per_command": 98.77522786457445
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6899.494666,
+        "mib_per_second": 1724.8736658096313,
+        "latency_mean_us": 4635.107196411,
+        "latency_p99_us": 5210.112,
+        "cpu_us_per_command": 94.40104166666667,
+        "loop_us_per_command": 94.40104166666667,
+        "loop_user_us_per_command": 2.6448567708333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 13842.77793375651,
+        "cycles": 6294.1538492838545,
+        "idle_rss_kib": 15460,
+        "peak_rss_kib": 15800,
+        "anon_kib": 10628,
+        "machine_us_per_command": 316.1621093751658
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.5888671875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 12222.30511,
+        "mib_per_second": 47.74337863922119,
+        "latency_mean_us": 81.299079727,
+        "latency_p99_us": 162.816,
+        "cpu_us_per_command": 21.40045166015625,
+        "loop_us_per_command": 21.40045166015625,
+        "loop_user_us_per_command": 2.17437744140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.4337158203125,
+        "cycles": 3426.0115394592285,
+        "idle_rss_kib": 15388,
+        "peak_rss_kib": 15760,
+        "anon_kib": 10616,
+        "machine_us_per_command": 40.39764404295543
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 122726.59176,
+        "mib_per_second": 479.40074825286865,
+        "latency_mean_us": 245.736795578,
+        "latency_p99_us": 370.688,
+        "cpu_us_per_command": 8.04901123046875,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 1.18255615234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6118.180583953857,
+        "cycles": 2432.9612426757812,
+        "idle_rss_kib": 15504,
+        "peak_rss_kib": 15848,
+        "anon_kib": 10624,
+        "machine_us_per_command": 19.60754394531028
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 15725.494901,
+        "mib_per_second": 61.427714347839355,
+        "latency_mean_us": 63.043559277,
+        "latency_p99_us": 91.648,
+        "cpu_us_per_command": 24.52850341796875,
+        "loop_us_per_command": 24.52850341796875,
+        "loop_user_us_per_command": 4.425048828125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7429.803894042969,
+        "cycles": 7288.114562988281,
+        "idle_rss_kib": 15488,
+        "peak_rss_kib": 15832,
+        "anon_kib": 10616,
+        "machine_us_per_command": 52.41394042970748
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 102160.561185,
+        "mib_per_second": 399.0646915435791,
+        "latency_mean_us": 199.328694271,
+        "latency_p99_us": 423.936,
+        "cpu_us_per_command": 9.613037109375,
+        "loop_us_per_command": 9.57489013671875,
+        "loop_user_us_per_command": 2.09808349609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 7072.564521789551,
+        "cycles": 4859.464138031006,
+        "idle_rss_kib": 15568,
+        "peak_rss_kib": 15940,
+        "anon_kib": 10624,
+        "machine_us_per_command": 29.182434082009046
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27520.716685,
+        "mib_per_second": 1720.044792175293,
+        "latency_mean_us": 1161.164468465,
+        "latency_p99_us": 1466.368,
+        "cpu_us_per_command": 33.467610677083336,
+        "loop_us_per_command": 33.467610677083336,
+        "loop_user_us_per_command": 2.3905436197916665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 9643.78555806478,
+        "cycles": 4560.165832519531,
+        "idle_rss_kib": 15460,
+        "peak_rss_kib": 15896,
+        "anon_kib": 10624,
+        "machine_us_per_command": 98.16487630209814
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6880.179171,
+        "mib_per_second": 1720.044792175293,
+        "latency_mean_us": 4648.364176656,
+        "latency_p99_us": 5144.576,
+        "cpu_us_per_command": 94.40104166666667,
+        "loop_us_per_command": 94.19759114583333,
+        "loop_user_us_per_command": 2.8483072916666665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.203450520833329,
+        "worker_threads": 0,
+        "instructions": 13859.257120768229,
+        "cycles": 6280.158040364583,
+        "idle_rss_kib": 15468,
+        "peak_rss_kib": 15964,
+        "anon_kib": 10636,
+        "machine_us_per_command": 314.12760416671404
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.556640625
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 11822.134031,
+        "mib_per_second": 46.18021011352539,
+        "latency_mean_us": 84.077817516,
+        "latency_p99_us": 175.104,
+        "cpu_us_per_command": 21.85821533203125,
+        "loop_us_per_command": 21.820068359375,
+        "loop_user_us_per_command": 2.2125244140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.038146972656252574,
+        "worker_threads": 0,
+        "instructions": 6695.433559417725,
+        "cycles": 3468.343849182129,
+        "idle_rss_kib": 15512,
+        "peak_rss_kib": 15936,
+        "anon_kib": 10616,
+        "machine_us_per_command": 38.37585449217862
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 123769.593957,
+        "mib_per_second": 483.4749755859375,
+        "latency_mean_us": 243.571919487,
+        "latency_p99_us": 337.92,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 1.18255615234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6118.380058288574,
+        "cycles": 2421.599433898926,
+        "idle_rss_kib": 15464,
+        "peak_rss_kib": 15832,
+        "anon_kib": 10628,
+        "machine_us_per_command": 18.920898437468914
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 17162.760246,
+        "mib_per_second": 67.04203128814697,
+        "latency_mean_us": 57.725777748,
+        "latency_p99_us": 97.792,
+        "cpu_us_per_command": 22.27783203125,
+        "loop_us_per_command": 22.23968505859375,
+        "loop_user_us_per_command": 3.31878662109375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 7479.027732849121,
+        "cycles": 6497.85567855835,
+        "idle_rss_kib": 15560,
+        "peak_rss_kib": 16060,
+        "anon_kib": 10616,
+        "machine_us_per_command": 46.997070312526645
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 93790.339893,
+        "mib_per_second": 366.36851501464844,
+        "latency_mean_us": 205.242131317,
+        "latency_p99_us": 378.88,
+        "cpu_us_per_command": 10.33782958984375,
+        "loop_us_per_command": 10.33782958984375,
+        "loop_user_us_per_command": 2.09808349609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7511.412364959717,
+        "cycles": 4736.7024002075195,
+        "idle_rss_kib": 15508,
+        "peak_rss_kib": 15948,
+        "anon_kib": 10628,
+        "machine_us_per_command": 30.136108398415296
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27386.544087,
+        "mib_per_second": 1711.6590051651,
+        "latency_mean_us": 1166.8455965120002,
+        "latency_p99_us": 1466.368,
+        "cpu_us_per_command": 33.467610677083336,
+        "loop_us_per_command": 33.416748046875,
+        "loop_user_us_per_command": 2.13623046875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.05086263020833225,
+        "worker_threads": 0,
+        "instructions": 9760.93776957194,
+        "cycles": 4533.996673583984,
+        "idle_rss_kib": 15424,
+        "peak_rss_kib": 15924,
+        "anon_kib": 10624,
+        "machine_us_per_command": 97.09676106769057
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6854.27416,
+        "mib_per_second": 1713.5685396194458,
+        "latency_mean_us": 4665.2789901940005,
+        "latency_p99_us": 5144.576,
+        "cpu_us_per_command": 95.8251953125,
+        "loop_us_per_command": 95.62174479166667,
+        "loop_user_us_per_command": 3.2552083333333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.203450520833329,
+        "worker_threads": 0,
+        "instructions": 13844.120890299479,
+        "cycles": 6246.5597737630205,
+        "idle_rss_kib": 15540,
+        "peak_rss_kib": 15884,
+        "anon_kib": 10628,
+        "machine_us_per_command": 313.313802083511
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.4501953125
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": null,
+     "link_rounds": []
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 11879.996375,
+        "mib_per_second": 46.406235694885254,
+        "latency_mean_us": 83.665155087,
+        "latency_p99_us": 164.864,
+        "cpu_us_per_command": 21.66748046875,
+        "loop_us_per_command": 21.66748046875,
+        "loop_user_us_per_command": 2.2125244140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.433391571045,
+        "cycles": 3385.379425048828,
+        "idle_rss_kib": 15416,
+        "peak_rss_kib": 15828,
+        "anon_kib": 10616,
+        "machine_us_per_command": 38.528442382834704
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 123652.830189,
+        "mib_per_second": 483.0188674926758,
+        "latency_mean_us": 243.529519638,
+        "latency_p99_us": 337.92,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 1.1444091796875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6118.942501068115,
+        "cycles": 2385.4833221435547,
+        "idle_rss_kib": 15448,
+        "peak_rss_kib": 15692,
+        "anon_kib": 10624,
+        "machine_us_per_command": 19.760131835966366
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 17575.863225,
+        "mib_per_second": 68.6557149887085,
+        "latency_mean_us": 56.358786884000004,
+        "latency_p99_us": 74.24,
+        "cpu_us_per_command": 21.85821533203125,
+        "loop_us_per_command": 21.85821533203125,
+        "loop_user_us_per_command": 3.204345703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 7501.857711791992,
+        "cycles": 6467.901828765869,
+        "idle_rss_kib": 15416,
+        "peak_rss_kib": 15848,
+        "anon_kib": 10616,
+        "machine_us_per_command": 44.55566406252886
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 103532.385466,
+        "mib_per_second": 404.4233798980713,
+        "latency_mean_us": 193.080612309,
+        "latency_p99_us": 350.208,
+        "cpu_us_per_command": 9.5367431640625,
+        "loop_us_per_command": 9.49859619140625,
+        "loop_user_us_per_command": 2.09808349609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 7096.416187286377,
+        "cycles": 4794.786266326904,
+        "idle_rss_kib": 15448,
+        "peak_rss_kib": 15884,
+        "anon_kib": 10624,
+        "machine_us_per_command": 28.91540527344416
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 27632.888264,
+        "mib_per_second": 1727.055516242981,
+        "latency_mean_us": 1156.454690252,
+        "latency_p99_us": 1466.368,
+        "cpu_us_per_command": 33.467610677083336,
+        "loop_us_per_command": 33.416748046875,
+        "loop_user_us_per_command": 2.288818359375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.05086263020833225,
+        "worker_threads": 0,
+        "instructions": 9593.227930704752,
+        "cycles": 4536.852066040039,
+        "idle_rss_kib": 15352,
+        "peak_rss_kib": 15852,
+        "anon_kib": 10624,
+        "machine_us_per_command": 97.35107421874704
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 6904.340497,
+        "mib_per_second": 1726.085124015808,
+        "latency_mean_us": 4631.456637533,
+        "latency_p99_us": 5472.256,
+        "cpu_us_per_command": 95.21484375,
+        "loop_us_per_command": 95.21484375,
+        "loop_user_us_per_command": 3.2552083333333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 13847.093098958334,
+        "cycles": 6412.651123046875,
+        "idle_rss_kib": 15552,
+        "peak_rss_kib": 16048,
+        "anon_kib": 10632,
+        "machine_us_per_command": 314.12760416671404
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "cable": {
+  "today": [
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.35791015625
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32789799478,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 0,
+       "initiator_pcie_errors": 2324
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4525.654306,
+        "mib_per_second": 17.67833709716797,
+        "latency_mean_us": 219.011275211,
+        "latency_p99_us": 440.32,
+        "cpu_us_per_command": 24.528503417968754,
+        "loop_us_per_command": 24.4903564453125,
+        "loop_user_us_per_command": 2.32696533203125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.038146972656252574,
+        "worker_threads": 0,
+        "instructions": 6695.443653106689,
+        "cycles": 3481.036968231201,
+        "idle_rss_kib": 13744,
+        "peak_rss_kib": 14020,
+        "anon_kib": 8864,
+        "machine_us_per_command": 87.05139160158915
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 67044.501279,
+        "mib_per_second": 261.8925828933716,
+        "latency_mean_us": 457.842141697,
+        "latency_p99_us": 716.8,
+        "cpu_us_per_command": 8.277893066406252,
+        "loop_us_per_command": 8.23974609375,
+        "loop_user_us_per_command": 1.2969970703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 5830.235610961914,
+        "cycles": 2262.6615028381348,
+        "idle_rss_kib": 13800,
+        "peak_rss_kib": 14196,
+        "anon_kib": 8872,
+        "machine_us_per_command": 34.25598144529695
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3932.43527,
+        "mib_per_second": 15.361074447631836,
+        "latency_mean_us": 252.153520584,
+        "latency_p99_us": 643.072,
+        "cpu_us_per_command": 46.69189453125,
+        "loop_us_per_command": 46.65374755859375,
+        "loop_user_us_per_command": 5.79833984375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 8129.836772918701,
+        "cycles": 8776.501068115234,
+        "idle_rss_kib": 13756,
+        "peak_rss_kib": 14032,
+        "anon_kib": 8864,
+        "machine_us_per_command": 142.74597167968085
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 99372.251706,
+        "mib_per_second": 388.1728572845459,
+        "latency_mean_us": 305.23569162,
+        "latency_p99_us": 528.384,
+        "cpu_us_per_command": 7.896423339843751,
+        "loop_us_per_command": 7.896423339843751,
+        "loop_user_us_per_command": 2.288818359375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6734.393798828125,
+        "cycles": 4883.047374725342,
+        "idle_rss_kib": 13624,
+        "peak_rss_kib": 14020,
+        "anon_kib": 8872,
+        "machine_us_per_command": 31.77642822266291
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17358.996998,
+        "mib_per_second": 1084.9373121261597,
+        "latency_mean_us": 1841.397519073,
+        "latency_p99_us": 2375.68,
+        "cpu_us_per_command": 44.5556640625,
+        "loop_us_per_command": 44.504801432291664,
+        "loop_user_us_per_command": 1.7293294270833333,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.05086263020833225,
+        "worker_threads": 0,
+        "instructions": 6815.797780354817,
+        "cycles": 3298.5613759358725,
+        "idle_rss_kib": 13628,
+        "peak_rss_kib": 13960,
+        "anon_kib": 8872,
+        "machine_us_per_command": 228.0171712239672
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4476.502732,
+        "mib_per_second": 1119.1256828308105,
+        "latency_mean_us": 7144.338223185,
+        "latency_p99_us": 7831.552,
+        "cpu_us_per_command": 121.05305989583333,
+        "loop_us_per_command": 120.849609375,
+        "loop_user_us_per_command": 3.8655598958333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.203450520833329,
+        "worker_threads": 0,
+        "instructions": 8842.942138671875,
+        "cycles": 5125.777323404948,
+        "idle_rss_kib": 13616,
+        "peak_rss_kib": 14000,
+        "anon_kib": 8872,
+        "machine_us_per_command": 768.4326171875829
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.69873046875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32790590804,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 0,
+       "initiator_pcie_errors": 1898
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4695.31264,
+        "mib_per_second": 18.341064453125,
+        "latency_mean_us": 211.01516898,
+        "latency_p99_us": 448.512,
+        "cpu_us_per_command": 24.871826171875,
+        "loop_us_per_command": 24.83367919921875,
+        "loop_user_us_per_command": 2.32696533203125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.038146972656252574,
+        "worker_threads": 0,
+        "instructions": 6695.443798065186,
+        "cycles": 3495.5806465148926,
+        "idle_rss_kib": 13676,
+        "peak_rss_kib": 13928,
+        "anon_kib": 8860,
+        "machine_us_per_command": 85.48736572266958
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66147.867777,
+        "mib_per_second": 258.3901081085205,
+        "latency_mean_us": 463.725301342,
+        "latency_p99_us": 733.184,
+        "cpu_us_per_command": 8.3160400390625,
+        "loop_us_per_command": 8.277893066406252,
+        "loop_user_us_per_command": 1.2969970703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 5805.968318939209,
+        "cycles": 2258.1287117004395,
+        "idle_rss_kib": 13700,
+        "peak_rss_kib": 14184,
+        "anon_kib": 8868,
+        "machine_us_per_command": 36.12518310547319
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3893.536122,
+        "mib_per_second": 15.209124565124512,
+        "latency_mean_us": 255.015948967,
+        "latency_p99_us": 634.88,
+        "cpu_us_per_command": 47.87445068359375,
+        "loop_us_per_command": 47.87445068359375,
+        "loop_user_us_per_command": 5.91278076171875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8145.040821075439,
+        "cycles": 9104.998985290527,
+        "idle_rss_kib": 13712,
+        "peak_rss_kib": 14044,
+        "anon_kib": 8868,
+        "machine_us_per_command": 172.27172851558282
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 97632.774674,
+        "mib_per_second": 381.37802600860596,
+        "latency_mean_us": 310.789479679,
+        "latency_p99_us": 552.96,
+        "cpu_us_per_command": 7.9345703125,
+        "loop_us_per_command": 7.9345703125,
+        "loop_user_us_per_command": 2.13623046875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6757.610313415527,
+        "cycles": 4868.007251739502,
+        "idle_rss_kib": 13644,
+        "peak_rss_kib": 14064,
+        "anon_kib": 8872,
+        "machine_us_per_command": 33.49304199218306
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17337.566138,
+        "mib_per_second": 1083.5978832244873,
+        "latency_mean_us": 1843.6740985620002,
+        "latency_p99_us": 2375.68,
+        "cpu_us_per_command": 44.809977213541664,
+        "loop_us_per_command": 44.759114583333336,
+        "loop_user_us_per_command": 1.52587890625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.05086263020833225,
+        "worker_threads": 0,
+        "instructions": 6781.169128417969,
+        "cycles": 3281.8727010091147,
+        "idle_rss_kib": 13792,
+        "peak_rss_kib": 14184,
+        "anon_kib": 8868,
+        "machine_us_per_command": 226.18611653646425
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4472.836473,
+        "mib_per_second": 1118.2091178894043,
+        "latency_mean_us": 7150.594135355999,
+        "latency_p99_us": 7831.552,
+        "cpu_us_per_command": 121.45996093750001,
+        "loop_us_per_command": 121.25651041666667,
+        "loop_user_us_per_command": 3.4586588541666665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.20345052083334705,
+        "worker_threads": 0,
+        "instructions": 8844.843933105469,
+        "cycles": 5138.3335367838545,
+        "idle_rss_kib": 13704,
+        "peak_rss_kib": 14036,
+        "anon_kib": 8872,
+        "machine_us_per_command": 767.0084635416074
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.2734375
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32788623602,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 1,
+       "initiator_pcie_errors": 1885
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 5098.986598,
+        "mib_per_second": 19.917916297912598,
+        "latency_mean_us": 195.06841058,
+        "latency_p99_us": 391.168,
+        "cpu_us_per_command": 24.10888671875,
+        "loop_us_per_command": 24.070739746093754,
+        "loop_user_us_per_command": 2.3651123046875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6695.4437255859375,
+        "cycles": 3516.0366249084473,
+        "idle_rss_kib": 13692,
+        "peak_rss_kib": 14024,
+        "anon_kib": 8864,
+        "machine_us_per_command": 80.56640624998224
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66416.012161,
+        "mib_per_second": 259.4375467300415,
+        "latency_mean_us": 462.016195976,
+        "latency_p99_us": 724.992,
+        "cpu_us_per_command": 8.277893066406252,
+        "loop_us_per_command": 8.23974609375,
+        "loop_user_us_per_command": 1.25885009765625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 5834.228141784668,
+        "cycles": 2260.004108428955,
+        "idle_rss_kib": 13688,
+        "peak_rss_kib": 14160,
+        "anon_kib": 8872,
+        "machine_us_per_command": 35.0952148437389
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3805.64145,
+        "mib_per_second": 14.8657865524292,
+        "latency_mean_us": 260.171966049,
+        "latency_p99_us": 626.688,
+        "cpu_us_per_command": 48.17962646484375,
+        "loop_us_per_command": 48.10333251953125,
+        "loop_user_us_per_command": 5.76019287109375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.07629394531250515,
+        "worker_threads": 0,
+        "instructions": 8115.527111053467,
+        "cycles": 9114.724304199219,
+        "idle_rss_kib": 13668,
+        "peak_rss_kib": 14088,
+        "anon_kib": 8864,
+        "machine_us_per_command": 148.31542968751776
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 95152.087114,
+        "mib_per_second": 371.68783950805664,
+        "latency_mean_us": 318.803392769,
+        "latency_p99_us": 585.728,
+        "cpu_us_per_command": 7.972717285156251,
+        "loop_us_per_command": 7.972717285156251,
+        "loop_user_us_per_command": 2.09808349609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6823.303298950195,
+        "cycles": 4888.834735870361,
+        "idle_rss_kib": 13688,
+        "peak_rss_kib": 14172,
+        "anon_kib": 8872,
+        "machine_us_per_command": 34.14154052733265
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17395.85914,
+        "mib_per_second": 1087.241195678711,
+        "latency_mean_us": 1837.57254715,
+        "latency_p99_us": 2310.144,
+        "cpu_us_per_command": 43.996175130208336,
+        "loop_us_per_command": 43.9453125,
+        "loop_user_us_per_command": 1.52587890625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.05086263020833225,
+        "worker_threads": 0,
+        "instructions": 6836.450810750325,
+        "cycles": 3310.98025004069,
+        "idle_rss_kib": 13616,
+        "peak_rss_kib": 13944,
+        "anon_kib": 8872,
+        "machine_us_per_command": 225.37231445311318
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4473.243538,
+        "mib_per_second": 1118.310884475708,
+        "latency_mean_us": 7149.657123576,
+        "latency_p99_us": 7831.552,
+        "cpu_us_per_command": 120.2392578125,
+        "loop_us_per_command": 120.2392578125,
+        "loop_user_us_per_command": 3.2552083333333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8835.720377604166,
+        "cycles": 5126.824462890625,
+        "idle_rss_kib": 13648,
+        "peak_rss_kib": 14048,
+        "anon_kib": 8872,
+        "machine_us_per_command": 771.4843750002606
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.986328125
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32790290432,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 1,
+       "initiator_pcie_errors": 2188
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4601.439354,
+        "mib_per_second": 17.974371910095215,
+        "latency_mean_us": 214.82257543900002,
+        "latency_p99_us": 419.84,
+        "cpu_us_per_command": 24.528503417968754,
+        "loop_us_per_command": 24.4903564453125,
+        "loop_user_us_per_command": 2.288818359375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.038146972656252574,
+        "worker_threads": 0,
+        "instructions": 6695.443496704102,
+        "cycles": 3516.239044189453,
+        "idle_rss_kib": 13772,
+        "peak_rss_kib": 14256,
+        "anon_kib": 8864,
+        "machine_us_per_command": 123.36730957035469
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66197.979798,
+        "mib_per_second": 258.58585834503174,
+        "latency_mean_us": 463.16322916400003,
+        "latency_p99_us": 724.992,
+        "cpu_us_per_command": 8.354187011718752,
+        "loop_us_per_command": 8.354187011718752,
+        "loop_user_us_per_command": 1.220703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 5791.7906494140625,
+        "cycles": 2247.6500091552734,
+        "idle_rss_kib": 13632,
+        "peak_rss_kib": 13972,
+        "anon_kib": 8872,
+        "machine_us_per_command": 35.743713378888486
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3889.723121,
+        "mib_per_second": 15.194230079650879,
+        "latency_mean_us": 255.372980751,
+        "latency_p99_us": 667.648,
+        "cpu_us_per_command": 55.0079345703125,
+        "loop_us_per_command": 54.96978759765625,
+        "loop_user_us_per_command": 7.781982421875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 8025.15047454834,
+        "cycles": 11285.50819015503,
+        "idle_rss_kib": 13736,
+        "peak_rss_kib": 14056,
+        "anon_kib": 8864,
+        "machine_us_per_command": 145.03479003907805
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 97162.342476,
+        "mib_per_second": 379.5403995513916,
+        "latency_mean_us": 312.827170811,
+        "latency_p99_us": 561.152,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 7.972717285156251,
+        "loop_user_us_per_command": 2.288818359375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6757.633403778076,
+        "cycles": 4841.966613769531,
+        "idle_rss_kib": 13736,
+        "peak_rss_kib": 14072,
+        "anon_kib": 8868,
+        "machine_us_per_command": 34.40856933595305
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17310.089805,
+        "mib_per_second": 1081.880612373352,
+        "latency_mean_us": 1846.5142701109999,
+        "latency_p99_us": 2375.68,
+        "cpu_us_per_command": 45.216878255208336,
+        "loop_us_per_command": 45.216878255208336,
+        "loop_user_us_per_command": 1.4241536458333333,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6783.821812947591,
+        "cycles": 3303.7818603515625,
+        "idle_rss_kib": 13624,
+        "peak_rss_kib": 13956,
+        "anon_kib": 8872,
+        "machine_us_per_command": 231.42496744791666
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4476.095073,
+        "mib_per_second": 1119.0237674713135,
+        "latency_mean_us": 7145.474831055,
+        "latency_p99_us": 7831.552,
+        "cpu_us_per_command": 121.05305989583333,
+        "loop_us_per_command": 120.849609375,
+        "loop_user_us_per_command": 3.4586588541666665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.203450520833329,
+        "worker_threads": 0,
+        "instructions": 8846.136372884115,
+        "cycles": 5134.827534993489,
+        "idle_rss_kib": 13728,
+        "peak_rss_kib": 14060,
+        "anon_kib": 8872,
+        "machine_us_per_command": 774.1292317705966
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.91845703125
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32789869806,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 0,
+       "initiator_pcie_errors": 2235
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 5223.552854,
+        "mib_per_second": 20.404502868652344,
+        "latency_mean_us": 190.063996334,
+        "latency_p99_us": 362.496,
+        "cpu_us_per_command": 23.956298828125,
+        "loop_us_per_command": 23.91815185546875,
+        "loop_user_us_per_command": 2.2125244140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6695.443229675293,
+        "cycles": 3513.89790725708,
+        "idle_rss_kib": 13668,
+        "peak_rss_kib": 14064,
+        "anon_kib": 8864,
+        "machine_us_per_command": 73.3566284179532
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66839.36767,
+        "mib_per_second": 261.0912790298462,
+        "latency_mean_us": 459.26653809699997,
+        "latency_p99_us": 724.992,
+        "cpu_us_per_command": 8.3160400390625,
+        "loop_us_per_command": 8.35418701171875,
+        "loop_user_us_per_command": 1.1444091796875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": -0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 5806.348827362061,
+        "cycles": 2245.640968322754,
+        "idle_rss_kib": 13728,
+        "peak_rss_kib": 14116,
+        "anon_kib": 8872,
+        "machine_us_per_command": 35.05706787110263
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3719.093153,
+        "mib_per_second": 14.52770709991455,
+        "latency_mean_us": 266.908813129,
+        "latency_p99_us": 651.264,
+        "cpu_us_per_command": 59.39483642578125,
+        "loop_us_per_command": 59.356689453125,
+        "loop_user_us_per_command": 8.23974609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 8010.238540649414,
+        "cycles": 12106.898403167725,
+        "idle_rss_kib": 13696,
+        "peak_rss_kib": 14128,
+        "anon_kib": 8864,
+        "machine_us_per_command": 149.23095703123224
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 97018.504811,
+        "mib_per_second": 378.978533744812,
+        "latency_mean_us": 312.69144557600004,
+        "latency_p99_us": 561.152,
+        "cpu_us_per_command": 7.972717285156251,
+        "loop_us_per_command": 7.9345703125,
+        "loop_user_us_per_command": 2.17437744140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 6763.43888092041,
+        "cycles": 4869.383361816406,
+        "idle_rss_kib": 13792,
+        "peak_rss_kib": 14280,
+        "anon_kib": 8868,
+        "machine_us_per_command": 33.41674804685502
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17323.817076,
+        "mib_per_second": 1082.7385663986206,
+        "latency_mean_us": 1845.050858292,
+        "latency_p99_us": 2375.68,
+        "cpu_us_per_command": 44.962565104166664,
+        "loop_us_per_command": 44.962565104166664,
+        "loop_user_us_per_command": 1.4750162760416667,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6789.983001708984,
+        "cycles": 3295.2445170084634,
+        "idle_rss_kib": 13620,
+        "peak_rss_kib": 14108,
+        "anon_kib": 8868,
+        "machine_us_per_command": 228.6275227864435
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4476.910465,
+        "mib_per_second": 1119.2276163101196,
+        "latency_mean_us": 7144.01353951,
+        "latency_p99_us": 7831.552,
+        "cpu_us_per_command": 120.849609375,
+        "loop_us_per_command": 120.849609375,
+        "loop_user_us_per_command": 3.662109375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8838.58652750651,
+        "cycles": 5128.083312988281,
+        "idle_rss_kib": 13728,
+        "peak_rss_kib": 14072,
+        "anon_kib": 8876,
+        "machine_us_per_command": 772.7050781252132
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "commit": "924e5e29105777ccd71e774cf5d7a531e09c0bd8",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.0830078125
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32789807818,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 0,
+       "initiator_pcie_errors": 2288
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4845.634855,
+        "mib_per_second": 18.928260803222656,
+        "latency_mean_us": 204.48309872800002,
+        "latency_p99_us": 403.456,
+        "cpu_us_per_command": 24.223327636718754,
+        "loop_us_per_command": 24.223327636718754,
+        "loop_user_us_per_command": 2.288818359375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.443477630615,
+        "cycles": 3482.736000061035,
+        "idle_rss_kib": 13732,
+        "peak_rss_kib": 14060,
+        "anon_kib": 8864,
+        "machine_us_per_command": 90.21759033200905
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66907.605921,
+        "mib_per_second": 261.357834815979,
+        "latency_mean_us": 458.544580482,
+        "latency_p99_us": 716.8,
+        "cpu_us_per_command": 8.3160400390625,
+        "loop_us_per_command": 8.3160400390625,
+        "loop_user_us_per_command": 1.220703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 5799.058498382568,
+        "cycles": 2244.4120483398438,
+        "idle_rss_kib": 13716,
+        "peak_rss_kib": 14200,
+        "anon_kib": 8872,
+        "machine_us_per_command": 35.51483154295987
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3559.949482,
+        "mib_per_second": 13.906052589416504,
+        "latency_mean_us": 278.913866058,
+        "latency_p99_us": 651.264,
+        "cpu_us_per_command": 61.225891113281236,
+        "loop_us_per_command": 61.187744140625,
+        "loop_user_us_per_command": 8.3160400390625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624241,
+        "worker_threads": 0,
+        "instructions": 8016.529029846191,
+        "cycles": 12328.669578552246,
+        "idle_rss_kib": 13732,
+        "peak_rss_kib": 14052,
+        "anon_kib": 8868,
+        "machine_us_per_command": 164.6804809570801
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 95988.28268,
+        "mib_per_second": 374.9542284011841,
+        "latency_mean_us": 316.03847937,
+        "latency_p99_us": 569.344,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 2.17437744140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6772.601387023926,
+        "cycles": 4823.516983032227,
+        "idle_rss_kib": 13732,
+        "peak_rss_kib": 14216,
+        "anon_kib": 8872,
+        "machine_us_per_command": 32.882690429669736
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17314.663144,
+        "mib_per_second": 1082.1664457321167,
+        "latency_mean_us": 1846.1593279879999,
+        "latency_p99_us": 2375.68,
+        "cpu_us_per_command": 44.86083984375,
+        "loop_us_per_command": 44.86083984375,
+        "loop_user_us_per_command": 1.4750162760416667,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6759.270762125651,
+        "cycles": 3266.426213582357,
+        "idle_rss_kib": 13756,
+        "peak_rss_kib": 14060,
+        "anon_kib": 8872,
+        "machine_us_per_command": 226.84733072912226
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4476.095073,
+        "mib_per_second": 1119.0237674713135,
+        "latency_mean_us": 7145.165697795,
+        "latency_p99_us": 7831.552,
+        "cpu_us_per_command": 121.25651041666667,
+        "loop_us_per_command": 121.25651041666667,
+        "loop_user_us_per_command": 3.662109375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8848.110493977865,
+        "cycles": 5169.718994140625,
+        "idle_rss_kib": 13680,
+        "peak_rss_kib": 14164,
+        "anon_kib": 8876,
+        "machine_us_per_command": 777.9947916667733
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "huge": [
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.99658203125
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32789644406,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 0,
+       "initiator_pcie_errors": 1866
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4828.676159,
+        "mib_per_second": 18.86201572418213,
+        "latency_mean_us": 205.351592442,
+        "latency_p99_us": 440.32,
+        "cpu_us_per_command": 24.45220947265625,
+        "loop_us_per_command": 24.45220947265625,
+        "loop_user_us_per_command": 2.40325927734375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.434005737305,
+        "cycles": 3443.4631958007812,
+        "idle_rss_kib": 15516,
+        "peak_rss_kib": 15948,
+        "anon_kib": 10616,
+        "machine_us_per_command": 83.08410644530807
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66550.901244,
+        "mib_per_second": 259.96445751190186,
+        "latency_mean_us": 460.769328571,
+        "latency_p99_us": 724.992,
+        "cpu_us_per_command": 8.27789306640625,
+        "loop_us_per_command": 8.23974609375,
+        "loop_user_us_per_command": 1.25885009765625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 5818.908164978027,
+        "cycles": 2260.550838470459,
+        "idle_rss_kib": 15504,
+        "peak_rss_kib": 15864,
+        "anon_kib": 10624,
+        "machine_us_per_command": 34.828186035118506
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4217.992244,
+        "mib_per_second": 16.476531982421875,
+        "latency_mean_us": 235.008557663,
+        "latency_p99_us": 634.88,
+        "cpu_us_per_command": 44.1741943359375,
+        "loop_us_per_command": 44.13604736328125,
+        "loop_user_us_per_command": 5.22613525390625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 8105.001022338867,
+        "cycles": 8341.613235473633,
+        "idle_rss_kib": 15484,
+        "peak_rss_kib": 15980,
+        "anon_kib": 10616,
+        "machine_us_per_command": 120.65887451173651
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 96625.138223,
+        "mib_per_second": 377.4419460296631,
+        "latency_mean_us": 314.462000599,
+        "latency_p99_us": 552.96,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 7.9345703125,
+        "loop_user_us_per_command": 2.25067138671875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.07629394531250007,
+        "worker_threads": 0,
+        "instructions": 6795.431270599365,
+        "cycles": 4882.731792449951,
+        "idle_rss_kib": 15448,
+        "peak_rss_kib": 15884,
+        "anon_kib": 10624,
+        "machine_us_per_command": 33.3023071288907
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17357.464465,
+        "mib_per_second": 1084.841528892517,
+        "latency_mean_us": 1841.655232814,
+        "latency_p99_us": 2310.144,
+        "cpu_us_per_command": 36.366780598958336,
+        "loop_us_per_command": 36.366780598958336,
+        "loop_user_us_per_command": 1.5767415364583333,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6852.916809082031,
+        "cycles": 3335.2653147379556,
+        "idle_rss_kib": 15392,
+        "peak_rss_kib": 15892,
+        "anon_kib": 10632,
+        "machine_us_per_command": 213.5213216145626
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4480.175007,
+        "mib_per_second": 1120.0437507629395,
+        "latency_mean_us": 7138.579284119,
+        "latency_p99_us": 7569.408,
+        "cpu_us_per_command": 82.19401041666667,
+        "loop_us_per_command": 81.99055989583334,
+        "loop_user_us_per_command": 3.662109375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.203450520833329,
+        "worker_threads": 0,
+        "instructions": 8835.975016276041,
+        "cycles": 4977.3689371744795,
+        "idle_rss_kib": 15448,
+        "peak_rss_kib": 15948,
+        "anon_kib": 10648,
+        "machine_us_per_command": 705.1595052084044
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32785916954,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 1,
+       "initiator_pcie_errors": 1940
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4698.173737,
+        "mib_per_second": 18.352240562438965,
+        "latency_mean_us": 211.12787965799998,
+        "latency_p99_us": 448.512,
+        "cpu_us_per_command": 24.60479736328125,
+        "loop_us_per_command": 24.566650390625,
+        "loop_user_us_per_command": 2.47955322265625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6695.434177398682,
+        "cycles": 3539.7698669433594,
+        "idle_rss_kib": 15460,
+        "peak_rss_kib": 15892,
+        "anon_kib": 10616,
+        "machine_us_per_command": 78.2012939453125
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66298.431968,
+        "mib_per_second": 258.9782495498657,
+        "latency_mean_us": 462.82910017,
+        "latency_p99_us": 741.376,
+        "cpu_us_per_command": 8.27789306640625,
+        "loop_us_per_command": 8.27789306640625,
+        "loop_user_us_per_command": 1.220703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 5815.6643142700195,
+        "cycles": 2259.7982177734375,
+        "idle_rss_kib": 15508,
+        "peak_rss_kib": 16016,
+        "anon_kib": 10620,
+        "machine_us_per_command": 36.31591796876555
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3766.058011,
+        "mib_per_second": 14.711163520812988,
+        "latency_mean_us": 263.09305509899997,
+        "latency_p99_us": 651.264,
+        "cpu_us_per_command": 48.52294921875,
+        "loop_us_per_command": 48.52294921875,
+        "loop_user_us_per_command": 6.0272216796875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8142.776874542236,
+        "cycles": 9121.782886505127,
+        "idle_rss_kib": 15516,
+        "peak_rss_kib": 15856,
+        "anon_kib": 10616,
+        "machine_us_per_command": 131.87408447262737
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 98661.648476,
+        "mib_per_second": 385.3970642089844,
+        "latency_mean_us": 307.82701422900004,
+        "latency_p99_us": 536.576,
+        "cpu_us_per_command": 7.9345703125,
+        "loop_us_per_command": 7.896423339843749,
+        "loop_user_us_per_command": 2.17437744140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 6747.986831665039,
+        "cycles": 4868.246788024902,
+        "idle_rss_kib": 15500,
+        "peak_rss_kib": 15868,
+        "anon_kib": 10628,
+        "machine_us_per_command": 33.34045410158248
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17414.348981,
+        "mib_per_second": 1088.3968105316162,
+        "latency_mean_us": 1835.933350606,
+        "latency_p99_us": 2244.608,
+        "cpu_us_per_command": 35.70556640625,
+        "loop_us_per_command": 35.70556640625,
+        "loop_user_us_per_command": 1.678466796875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6754.445246378581,
+        "cycles": 3310.8097025553384,
+        "idle_rss_kib": 15412,
+        "peak_rss_kib": 15912,
+        "anon_kib": 10632,
+        "machine_us_per_command": 212.45320638015505
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4479.358425,
+        "mib_per_second": 1119.8396062850952,
+        "latency_mean_us": 7139.906467672,
+        "latency_p99_us": 7766.016,
+        "cpu_us_per_command": 82.3974609375,
+        "loop_us_per_command": 82.19401041666667,
+        "loop_user_us_per_command": 4.069010416666667,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.203450520833329,
+        "worker_threads": 0,
+        "instructions": 8825.977111816406,
+        "cycles": 4998.011067708333,
+        "idle_rss_kib": 15540,
+        "peak_rss_kib": 15820,
+        "anon_kib": 10648,
+        "machine_us_per_command": 712.2802734376895
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.52099609375
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32789676084,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 0,
+       "initiator_pcie_errors": 2207
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4569.516107,
+        "mib_per_second": 17.849671363830566,
+        "latency_mean_us": 217.047188522,
+        "latency_p99_us": 468.992,
+        "cpu_us_per_command": 25.06256103515625,
+        "loop_us_per_command": 25.0244140625,
+        "loop_user_us_per_command": 2.3651123046875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.038146972656252574,
+        "worker_threads": 0,
+        "instructions": 6695.434032440186,
+        "cycles": 3504.511775970459,
+        "idle_rss_kib": 15476,
+        "peak_rss_kib": 15912,
+        "anon_kib": 10616,
+        "machine_us_per_command": 77.66723632812722
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66500.253678,
+        "mib_per_second": 259.76661586761475,
+        "latency_mean_us": 461.238106335,
+        "latency_p99_us": 724.992,
+        "cpu_us_per_command": 8.3160400390625,
+        "loop_us_per_command": 8.27789306640625,
+        "loop_user_us_per_command": 1.33514404296875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265625088,
+        "worker_threads": 0,
+        "instructions": 5805.536022186279,
+        "cycles": 2268.129940032959,
+        "idle_rss_kib": 15508,
+        "peak_rss_kib": 15852,
+        "anon_kib": 10624,
+        "machine_us_per_command": 35.05706787110263
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4461.797695,
+        "mib_per_second": 17.4288969039917,
+        "latency_mean_us": 222.21046394700002,
+        "latency_p99_us": 618.496,
+        "cpu_us_per_command": 42.38128662109375,
+        "loop_us_per_command": 42.3431396484375,
+        "loop_user_us_per_command": 5.340576171875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 8088.320072174072,
+        "cycles": 8197.444023132324,
+        "idle_rss_kib": 15384,
+        "peak_rss_kib": 15716,
+        "anon_kib": 10612,
+        "machine_us_per_command": 116.15753173827015
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 97342.740438,
+        "mib_per_second": 380.24507904052734,
+        "latency_mean_us": 311.574845364,
+        "latency_p99_us": 552.96,
+        "cpu_us_per_command": 7.972717285156249,
+        "loop_us_per_command": 7.9345703125,
+        "loop_user_us_per_command": 2.13623046875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6765.886974334717,
+        "cycles": 4860.495941162109,
+        "idle_rss_kib": 15532,
+        "peak_rss_kib": 15552,
+        "anon_kib": 10628,
+        "machine_us_per_command": 32.997131347634046
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17371.267008,
+        "mib_per_second": 1085.7041873931885,
+        "latency_mean_us": 1840.2436174719999,
+        "latency_p99_us": 2310.144,
+        "cpu_us_per_command": 36.265055338541664,
+        "loop_us_per_command": 36.265055338541664,
+        "loop_user_us_per_command": 1.678466796875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6810.040298461914,
+        "cycles": 3322.064137776693,
+        "idle_rss_kib": 15532,
+        "peak_rss_kib": 15872,
+        "anon_kib": 10632,
+        "machine_us_per_command": 214.99633789064572
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4480.583409,
+        "mib_per_second": 1120.1458520889282,
+        "latency_mean_us": 7138.301852254,
+        "latency_p99_us": 7569.408,
+        "cpu_us_per_command": 81.38020833333333,
+        "loop_us_per_command": 81.38020833333333,
+        "loop_user_us_per_command": 3.2552083333333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8844.15370686849,
+        "cycles": 4955.288716634114,
+        "idle_rss_kib": 15508,
+        "peak_rss_kib": 15928,
+        "anon_kib": 10648,
+        "machine_us_per_command": 709.2285156250118
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.9833984375
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32788116718,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 0,
+       "initiator_pcie_errors": 1811
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4620.010222,
+        "mib_per_second": 18.046914100646973,
+        "latency_mean_us": 214.327901997,
+        "latency_p99_us": 448.512,
+        "cpu_us_per_command": 24.6429443359375,
+        "loop_us_per_command": 24.60479736328125,
+        "loop_user_us_per_command": 2.2125244140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6695.4350509643555,
+        "cycles": 3446.4220428466797,
+        "idle_rss_kib": 15436,
+        "peak_rss_kib": 15936,
+        "anon_kib": 10616,
+        "machine_us_per_command": 90.90423583985041
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66907.605921,
+        "mib_per_second": 261.357834815979,
+        "latency_mean_us": 458.780882206,
+        "latency_p99_us": 724.992,
+        "cpu_us_per_command": 8.3160400390625,
+        "loop_us_per_command": 8.23974609375,
+        "loop_user_us_per_command": 1.18255615234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.07629394531250007,
+        "worker_threads": 0,
+        "instructions": 5816.182506561279,
+        "cycles": 2285.5971717834473,
+        "idle_rss_kib": 15392,
+        "peak_rss_kib": 15828,
+        "anon_kib": 10624,
+        "machine_us_per_command": 35.05706787110263
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3715.245397,
+        "mib_per_second": 14.512677192687988,
+        "latency_mean_us": 266.393103603,
+        "latency_p99_us": 610.304,
+        "cpu_us_per_command": 44.7845458984375,
+        "loop_us_per_command": 44.7845458984375,
+        "loop_user_us_per_command": 5.14984130859375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8194.581840515137,
+        "cycles": 7956.5213623046875,
+        "idle_rss_kib": 15484,
+        "peak_rss_kib": 15856,
+        "anon_kib": 10620,
+        "machine_us_per_command": 144.84405517573018
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 95777.85897,
+        "mib_per_second": 374.1322612762451,
+        "latency_mean_us": 316.871276569,
+        "latency_p99_us": 577.536,
+        "cpu_us_per_command": 8.0108642578125,
+        "loop_us_per_command": 8.0108642578125,
+        "loop_user_us_per_command": 2.2125244140625,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6796.245216369629,
+        "cycles": 4918.109027862549,
+        "idle_rss_kib": 15456,
+        "peak_rss_kib": 15896,
+        "anon_kib": 10620,
+        "machine_us_per_command": 34.17968750002443
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17372.801979,
+        "mib_per_second": 1085.8001232147217,
+        "latency_mean_us": 1840.1167283940001,
+        "latency_p99_us": 2277.376,
+        "cpu_us_per_command": 36.519368489583336,
+        "loop_us_per_command": 36.519368489583336,
+        "loop_user_us_per_command": 1.5767415364583333,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6682.615346272786,
+        "cycles": 3261.7486521402993,
+        "idle_rss_kib": 15496,
+        "peak_rss_kib": 15840,
+        "anon_kib": 10632,
+        "machine_us_per_command": 213.26700846358017
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4479.766679,
+        "mib_per_second": 1119.9416694641113,
+        "latency_mean_us": 7139.252842020999,
+        "latency_p99_us": 7569.408,
+        "cpu_us_per_command": 82.3974609375,
+        "loop_us_per_command": 81.99055989583334,
+        "loop_user_us_per_command": 3.4586588541666665,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.406901041666658,
+        "worker_threads": 0,
+        "instructions": 8826.917602539062,
+        "cycles": 4972.370930989583,
+        "idle_rss_kib": 15440,
+        "peak_rss_kib": 15936,
+        "anon_kib": 10648,
+        "machine_us_per_command": 710.4492187499645
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      0.9296875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32785777046,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 1,
+       "initiator_pcie_errors": 2223
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 4830.455693,
+        "mib_per_second": 18.868967056274414,
+        "latency_mean_us": 204.827622787,
+        "latency_p99_us": 403.456,
+        "cpu_us_per_command": 24.14703369140625,
+        "loop_us_per_command": 24.14703369140625,
+        "loop_user_us_per_command": 2.09808349609375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.433452606201,
+        "cycles": 3450.2645874023438,
+        "idle_rss_kib": 15436,
+        "peak_rss_kib": 15932,
+        "anon_kib": 10616,
+        "machine_us_per_command": 82.74078369141513
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66754.265343,
+        "mib_per_second": 260.7588481903076,
+        "latency_mean_us": 459.603473152,
+        "latency_p99_us": 724.992,
+        "cpu_us_per_command": 8.392333984375,
+        "loop_us_per_command": 8.392333984375,
+        "loop_user_us_per_command": 1.220703125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 5803.52286529541,
+        "cycles": 2275.3439178466797,
+        "idle_rss_kib": 15396,
+        "peak_rss_kib": 15692,
+        "anon_kib": 10628,
+        "machine_us_per_command": 35.0952148437389
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3435.295968,
+        "mib_per_second": 13.419124603271484,
+        "latency_mean_us": 288.36933221099997,
+        "latency_p99_us": 675.84,
+        "cpu_us_per_command": 59.814453125,
+        "loop_us_per_command": 59.814453125,
+        "loop_user_us_per_command": 7.972717285156249,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8037.408760070801,
+        "cycles": 11992.966293334961,
+        "idle_rss_kib": 15480,
+        "peak_rss_kib": 15976,
+        "anon_kib": 10620,
+        "machine_us_per_command": 164.10827636714754
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 97596.425912,
+        "mib_per_second": 381.2360382080078,
+        "latency_mean_us": 311.17518602,
+        "latency_p99_us": 552.96,
+        "cpu_us_per_command": 7.972717285156249,
+        "loop_us_per_command": 7.972717285156249,
+        "loop_user_us_per_command": 2.0599365234375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6773.618915557861,
+        "cycles": 4881.526348114014,
+        "idle_rss_kib": 15396,
+        "peak_rss_kib": 15832,
+        "anon_kib": 10624,
+        "machine_us_per_command": 33.6837768554199
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17385.09152,
+        "mib_per_second": 1086.5682191848755,
+        "latency_mean_us": 1839.0523924509998,
+        "latency_p99_us": 2244.608,
+        "cpu_us_per_command": 35.70556640625,
+        "loop_us_per_command": 35.70556640625,
+        "loop_user_us_per_command": 1.7293294270833333,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6959.297373453776,
+        "cycles": 3383.397028605143,
+        "idle_rss_kib": 15504,
+        "peak_rss_kib": 15980,
+        "anon_kib": 10632,
+        "machine_us_per_command": 210.92732747396425
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4479.766679,
+        "mib_per_second": 1119.9416694641113,
+        "latency_mean_us": 7139.179855081999,
+        "latency_p99_us": 7634.944,
+        "cpu_us_per_command": 81.99055989583334,
+        "loop_us_per_command": 81.99055989583334,
+        "loop_user_us_per_command": 3.8655598958333335,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 8835.426798502604,
+        "cycles": 4975.844095865886,
+        "idle_rss_kib": 15388,
+        "peak_rss_kib": 15888,
+        "anon_kib": 10648,
+        "machine_us_per_command": 710.4492187499645
+       }
+      ]
+     }
+    }
+   },
+   {
+    "info": {
+     "commit_ref": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "commit": "7f78be849108adcc81de3b83568fa3a5396a88aa",
+     "target_options": [],
+     "sides": [
+      "riscsi"
+     ],
+     "orders": [
+      [
+       "riscsi"
+      ]
+     ],
+     "loads": [
+      1.2294921875
+     ],
+     "direct": true,
+     "image_dir": "target",
+     "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+     "kernel": "7.2.6-070206-generic",
+     "fio_version": "fio-3.41",
+     "events": "cpu_core/instructions/u,cpu_core/cycles/u",
+     "pin": "CPUs 0-4",
+     "loop_cpu": 5,
+     "rps_cpus": "0",
+     "smoke": false,
+     "network_link": {
+      "address": "10.99.0.1",
+      "initiator_pid": 74921,
+      "target": {
+       "interface": "ens3",
+       "pci": "0000:1b:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "initiator": {
+       "interface": "ens1",
+       "pci": "0000:05:00.0",
+       "driver": "r8127 11.017.02-NAPI-DASH-RSS"
+      },
+      "speed_mbps": 10000,
+      "mtu": 1500,
+      "irq_cpus": {
+       "target": 6,
+       "initiator": 7
+      }
+     },
+     "link_rounds": [
+      {
+       "carrier_changes": 0,
+       "target_bytes": 32790331278,
+       "target_missed": 0,
+       "initiator_retransmits": 0,
+       "initiator_out_of_order": 0,
+       "target_pcie_errors": 0,
+       "initiator_pcie_errors": 2256
+      }
+     ]
+    },
+    "jobs": {
+     "randread-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 5135.949531,
+        "mib_per_second": 20.062302589416504,
+        "latency_mean_us": 193.305290482,
+        "latency_p99_us": 370.688,
+        "cpu_us_per_command": 23.91815185546875,
+        "loop_us_per_command": 23.91815185546875,
+        "loop_user_us_per_command": 2.02178955078125,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6695.433483123779,
+        "cycles": 3420.039924621582,
+        "idle_rss_kib": 15540,
+        "peak_rss_kib": 16040,
+        "anon_kib": 10616,
+        "machine_us_per_command": 86.93695068356932
+       }
+      ]
+     },
+     "randread-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 66788.280255,
+        "mib_per_second": 260.8917188644409,
+        "latency_mean_us": 459.479146793,
+        "latency_p99_us": 716.8,
+        "cpu_us_per_command": 8.35418701171875,
+        "loop_us_per_command": 8.3160400390625,
+        "loop_user_us_per_command": 1.1444091796875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 5806.471702575684,
+        "cycles": 2252.9336891174316,
+        "idle_rss_kib": 15488,
+        "peak_rss_kib": 15960,
+        "anon_kib": 10624,
+        "machine_us_per_command": 34.94262695313832
+       }
+      ]
+     },
+     "randwrite-4k-qd1": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 3180.625827,
+        "mib_per_second": 12.42431926727295,
+        "latency_mean_us": 311.501839729,
+        "latency_p99_us": 667.648,
+        "cpu_us_per_command": 66.03240966796875,
+        "loop_us_per_command": 65.9942626953125,
+        "loop_user_us_per_command": 9.11712646484375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624241,
+        "worker_threads": 0,
+        "instructions": 7993.01887512207,
+        "cycles": 13330.325374603271,
+        "idle_rss_kib": 15360,
+        "peak_rss_kib": 15792,
+        "anon_kib": 10612,
+        "machine_us_per_command": 167.04559326174984
+       }
+      ]
+     },
+     "randwrite-4k-qd32": {
+      "riscsi": [
+       {
+        "commands": 262144,
+        "iops": 97487.541837,
+        "mib_per_second": 380.8107099533081,
+        "latency_mean_us": 311.231394966,
+        "latency_p99_us": 561.152,
+        "cpu_us_per_command": 7.972717285156249,
+        "loop_us_per_command": 7.9345703125,
+        "loop_user_us_per_command": 2.13623046875,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.03814697265624919,
+        "worker_threads": 0,
+        "instructions": 6757.062732696533,
+        "cycles": 4870.751823425293,
+        "idle_rss_kib": 15500,
+        "peak_rss_kib": 15900,
+        "anon_kib": 10628,
+        "machine_us_per_command": 33.645629882839145
+       }
+      ]
+     },
+     "read-64k-qd32": {
+      "riscsi": [
+       {
+        "commands": 196608,
+        "iops": 17310.089805,
+        "mib_per_second": 1081.880612373352,
+        "latency_mean_us": 1846.577883179,
+        "latency_p99_us": 2310.144,
+        "cpu_us_per_command": 36.92626953125,
+        "loop_us_per_command": 36.92626953125,
+        "loop_user_us_per_command": 1.7293294270833333,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.0,
+        "worker_threads": 0,
+        "instructions": 6823.011357625325,
+        "cycles": 3308.7975413004556,
+        "idle_rss_kib": 15324,
+        "peak_rss_kib": 15760,
+        "anon_kib": 10632,
+        "machine_us_per_command": 217.08170572913113
+       }
+      ]
+     },
+     "read-256k-qd32": {
+      "riscsi": [
+       {
+        "commands": 49152,
+        "iops": 4479.766679,
+        "mib_per_second": 1119.9416694641113,
+        "latency_mean_us": 7139.245215291,
+        "latency_p99_us": 7634.944,
+        "cpu_us_per_command": 82.19401041666667,
+        "loop_us_per_command": 81.99055989583334,
+        "loop_user_us_per_command": 3.662109375,
+        "workers_us_per_command": 0.0,
+        "other_us_per_command": 0.203450520833329,
+        "worker_threads": 0,
+        "instructions": 8837.745259602865,
+        "cycles": 4941.208089192708,
+        "idle_rss_kib": 15476,
+        "peak_rss_kib": 15788,
+        "anon_kib": 10644,
+        "machine_us_per_command": 706.1767578126302
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

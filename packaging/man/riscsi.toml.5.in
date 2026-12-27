@@ -1,0 +1,645 @@
+.TH RISCSI.TOML 5 "@DATE@" "riscsi @VERSION@" "File Formats"
+.nh
+.ad l
+.SH NAME
+riscsi.toml \- Config documents of the riscsi iSCSI target
+.SH SYNOPSIS
+.I /etc/riscsi/*.toml
+.PP
+.B riscsi\-cmd \-\-config
+.I PATH
+.RB [ \-\-config
+.IR PATH ]...
+.B daemon config merge
+.SH DESCRIPTION
+A Config document is a TOML file that describes how a
+.BR riscsi\-server (8)
+should be set up: its daemon settings, Network Portals, Block Devices,
+Targets, LUNs and Discovery credentials.
+No file called
+.I riscsi.toml
+or
+.I riscsi.conf
+is read by name: a document may have any name, and in a Config directory
+only files whose names end in
+.I .toml
+are read, and other files get a warning.
+.PP
+Only
+.BR riscsi\-cmd (8)
+reads Config documents.
+The server reads no file; it starts with no portals and no Targets.
+.B riscsi\-cmd daemon config merge
+compares the documents with the live server and sends the commands that
+bring the server to what they name.
+.B riscsi\-cmd daemon config show
+prints the documents stacked into one, without the server.
+.PP
+A document describes desired state, not steps.
+Merge adds what the documents name and the server lacks, changes what
+differs and can be changed, and leaves alone every object the documents
+leave out.
+A key that a document leaves out is not compared.
+.BR riscsi\-cmd (8)
+describes the order of the steps merge sends, its report, and the
+conflicts it finds across tables.
+.PP
+Each key below says how merge treats it on a live server:
+.TP
+.I changed in place
+Merge sends a
+.B set
+command when the value differs, and the server changes it.
+.TP
+.I fixed
+The value is set when the object is added and never changes.
+A value that differs from the live one is a conflict.
+.TP
+.I sent every run
+No server reply shows the value, so merge cannot compare it and sends it
+each time.
+This holds for every CHAP secret.
+.SH DOCUMENTS
+A document is UTF\-8 TOML.
+It holds at most these six tables:
+.B [daemon]
+and
+.BR [discovery] ,
+each a single table, and
+.BR [[portal]] ,
+.BR [[block_device]] ,
+.B [[target]]
+and
+.BR [[lun]] ,
+each an array of tables.
+Every table is optional, and an empty document is valid.
+.PP
+A table or key that this page does not name is an error that names it.
+riscsi\-cmd reports every one in a document before it reads any value.
+.PP
+.B \-\-config
+takes a file, a Config directory, or
+.B \-
+for stdin.
+In a Config directory the regular files whose names end in
+.I .toml
+are read in byte order of their names.
+Subdirectories and files whose names start with a dot are skipped
+silently.
+riscsi\-cmd warns on stderr about every other entry it skips, and goes on.
+.B \-\-config
+may be repeated.
+.PP
+Documents stack in the order they are read, and a later object wins over
+an earlier one with the same key:
+.TP
+.B [[portal]]
+keyed by
+.B address
+and
+.BR port .
+.TP
+.B [[block_device]]
+keyed by
+.BR name .
+.TP
+.B [[lun]]
+keyed by
+.B target_name
+and
+.BR number .
+.TP
+.BR [[target]] ", " [daemon] ", " [discovery]
+stack key by key: a later document changes only the keys it names.
+.PP
+A document that holds a CHAP secret is refused when its group or others
+may read it.
+An Initiator secret and a Target secret must differ across all the
+documents, as RFC 7143 9.2.1 requires; the error names the two holders.
+A CHAP secret is 12 to 255 printable ASCII characters without spaces.
+.SH TABLES
+.SS "[daemon]"
+Settings for the whole server.
+Every key is optional, and a fresh server holds the default of each.
+When one key differs, merge sends one
+.B daemon set
+carrying the documents' values and the live value of every other key.
+.TP
+.B task_queue_length
+Integer, at least 1; default 32.
+The iSCSI tasks one Target runs at once.
+Changed in place, but a Target copies it when it is added: running
+Targets keep the value they started with.
+.TP
+.B max_tcp_connections
+Integer, 1 to 5290; default 16.
+The Normal Session TCP connections one Target accepts at once.
+Each connection registers three buffer regions, and the server refuses a
+value whose regions do not fit the kernel's table.
+Changed in place; a Target copies it when it is added.
+.TP
+.B max_recv_data_segment_length
+Integer in bytes, 512 to 16777215; default 262144.
+The most data a Connection receives in one PDU.
+At login the Target declares the smaller of this value and the
+initiator's own.
+Changed in place; a Target copies it when it is added.
+.TP
+.B login_timeout
+Integer in seconds, at least 1; default 10.
+How long a login may take before the server closes its TCP connection.
+Changed in place; logins that start afterwards use it.
+.SS "[[portal]]"
+A Network Portal: an address and TCP port that the server listens on.
+.TP
+.B address
+String, required.
+An IPv4 or IPv6 address.
+It is compared parsed, so
+.B [::1]
+and
+.B ::1
+name one portal.
+.TP
+.B port
+Integer, 1 to 65535; default 3260.
+Merge refuses port 0, which would never match a live portal.
+.TP
+.B operational
+Boolean; default true.
+With true, merge adds the portal when the server lacks it.
+With false, merge destroys it when the server has it; no other key makes
+merge destroy an object.
+.TP
+.B interface_name
+String; default: none.
+A network interface, such as
+.BR eth0 .
+The portal then accepts only connections that arrive on it, and
+SendTargets on such a connection lists only the portals of that
+interface.
+Fixed: a live portal on another interface is a conflict.
+.TP
+.B tcp_keepalive_idle
+Integer in seconds, 0 to 32767; default 7200.
+How long a connection the portal accepts may be idle before TCP sends it
+a keepalive probe; 0 turns TCP keepalive off.
+Keepalive works below iSCSI, from accept on, so it also covers logins and
+Discovery Sessions.
+Changed in place; connections accepted afterwards use it.
+.TP
+.B tcp_keepalive_interval
+Integer in seconds, 1 to 32767; default 75.
+How long TCP waits between keepalive probes.
+Changed in place; connections accepted afterwards use it.
+.TP
+.B tcp_keepalive_count
+Integer, 1 to 127; default 9.
+How many unanswered keepalive probes close the connection.
+Changed in place; connections accepted afterwards use it.
+.TP
+.B tcp_user_timeout
+Integer in seconds, 0 to 2147483; default 0.
+How long data sent on a connection may stay unacknowledged before TCP
+closes it, through the
+.B TCP_USER_TIMEOUT
+socket option.
+A value above 0 also replaces
+.B tcp_keepalive_count
+in deciding that an idle peer is gone: the connection closes once a
+probe is unanswered and nothing has arrived for this long.
+With 0, the host's
+.B net.ipv4.tcp_retries2
+sysctl bounds the time instead, about 15 minutes by default; the server
+never changes that sysctl.
+Changed in place; connections accepted afterwards use it.
+.TP
+.B nop_idle_interval
+Integer in seconds; default 0.
+How long an idle Connection the portal accepts waits before it pings the
+initiator with a NOP\-In; 0 sends no pings.
+A Discovery Session is never pinged.
+Changed in place; connections accepted afterwards use it.
+.TP
+.B nop_response_timeout
+Integer in seconds, at least 1; default 30.
+How long a Connection the portal accepts waits for the answer to a ping,
+or for the initiator while a task management function waits on it,
+before it closes.
+Changed in place; connections accepted afterwards use it.
+.SS "[[block_device]]"
+A Block Device: an image file or a host block device that a LUN presents.
+Every key is fixed: a Block Device has no
+.B set
+command, and a key that differs from the live device is a conflict.
+.TP
+.B name
+String, required, not empty, without whitespace.
+The name that a
+.B [[lun]]
+uses to bind the device.
+.TP
+.B path
+String, required.
+The image file or the host block device.
+It is compared as text.
+The packaged service opens it as the
+.B riscsi
+user, which must be able to.
+.TP
+.B backend
+String; default
+.BR raw_file .
+.B raw_file
+is a raw image file.
+.B qcow2
+is a QCOW2 image file, which binds one LUN only.
+.B host_block_device
+is a host block device, such as
+.IR /dev/sdb ,
+opened for exclusive use.
+.TP
+.B logical_block_size
+Integer in bytes, at least 1; default 512, or the device's logical sector
+size for
+.BR host_block_device .
+A raw file's size must be a multiple of it, and for a host block device it
+must be a multiple of the device's logical sector size.
+.TP
+.B physical_block_size
+Integer in bytes: the logical block size times a power of two, up to
+2^15 times; default: the logical block size, or the device's own for
+.B host_block_device
+when it fits that rule.
+Reported to initiators.
+.TP
+.B rotation_rate
+Integer: 0 (not reported), 1 (non\-rotating), or 1025 to 65534 rpm;
+default 0, or 1 for a
+.B host_block_device
+that does not rotate.
+Reported to initiators.
+.TP
+.B provisioning
+.B thin
+or
+.BR full ;
+default
+.BR thin ,
+or
+.B full
+for
+.BR host_block_device .
+A thin device deallocates blocks that an initiator unmaps, and says so;
+a full one keeps every block mapped.
+.TP
+.B punch_holes
+Boolean; default true; only for a thin device.
+With true, the host gets back the space of blocks that an initiator unmaps:
+a raw file or a qcow2 file keeps its length but uses less of the disk.
+After a crash, blocks that were unmapped but not flushed may read zeros
+instead of their old data.
+With false, the space stays with the file.
+A raw file then needs a file system that can zero a range in place;
+on one that cannot, such as tmpfs, an unmap fails.
+For a
+.B host_block_device
+it is a request that the device may not follow.
+With false, a device that cannot zero blocks in place may stop reporting
+that it writes zeroes, and is then refused as thin when it is added again.
+.TP
+.B direct
+Boolean; default false.
+With true, I/O bypasses the host page cache.
+.TP
+.B read_only
+Boolean; default false.
+With true, the server never alters the medium and refuses writes.
+.TP
+.B l2_cache_size
+Integer in bytes; only with
+.BR "backend = \(dqqcow2\(dq" .
+The L2 tables a QCOW2 device caches.
+Default: enough to map the whole image, up to 32 MiB.
+The server refuses less than two L2 tables.
+.TP
+.B refcount_cache_size
+Integer in bytes; only with
+.BR "backend = \(dqqcow2\(dq" .
+The refcount blocks a QCOW2 device caches.
+Default and minimum: four refcount blocks.
+.TP
+.B guess_backing_format
+Boolean; default false; only with
+.BR "backend = \(dqqcow2\(dq" .
+With false, the server refuses an image with a layer that names a backing
+file but records no format for it.
+With true, it takes the format from the extension of the backing file's
+name: .qcow and .qcow2 are qcow2; .raw, .bin and .img are raw, in any case.
+Any other name is refused, and so is a file guessed raw that starts with
+the QCOW2 magic.
+Each guess is logged as a warning;
+.B qemu-img rebase -u -F
+records the format for good.
+.SS "[[target]]"
+An iSCSI Target.
+When merge adds one, it sends the Initiator ACL as
+.B any
+and
+.B immediate_data
+as true unless the document names them.
+When merge changes one, its
+.B target set
+carries the live Initiator ACL and
+.B immediate_data
+for whichever the document leaves out.
+.TP
+.B name
+String, required.
+The TargetName: an
+.BR iqn. ,
+.B eui.
+or
+.B naa.
+iSCSI name, lowercase, at most 223 bytes.
+.TP
+.B initiator_acl
+.B \(dqany\(dq
+or an array; default
+.BR \(dqany\(dq .
+The InitiatorNames that may log in to the Target.
+An entry of the array is an InitiatorName string or a table with the keys
+below; an empty array lets no initiator log in.
+Changed in place; the order of the array does not matter, and Sessions
+already logged in stay.
+A Target keeps the credentials of the names that stay in a new ACL and
+drops the others.
+An entry without
+.B chap_secret
+clears a credential that the live Target holds for that name.
+.RS
+.TP
+.B initiator_name
+String, required.
+The InitiatorName.
+.TP
+.B chap_secret
+String.
+The secret the initiator must answer CHAP with: a login with this
+InitiatorName must authenticate.
+Sent every run.
+.TP
+.B chap_name
+String, 1 to 255 bytes; only with
+.BR chap_secret ;
+default: the InitiatorName.
+The CHAP_N the initiator sends.
+.RE
+.TP
+.B target_credential
+Table; default: none.
+The credential the Target answers target authentication with, for an
+initiator that authenticates the Target too.
+Sent every run.
+A document cannot remove it;
+.B riscsi\-cmd target target\-credential clear
+does.
+.RS
+.TP
+.B chap_secret
+String, required.
+.TP
+.B chap_name
+String, 1 to 255 bytes; default: the TargetName.
+The CHAP_N the Target sends.
+.RE
+.TP
+.B portal_groups
+.B \(dqall\(dq
+or an array of tables; default
+.BR \(dqall\(dq .
+The portals that reach the Target.
+With
+.BR \(dqall\(dq ,
+every portal does, in group 1.
+With an array, a login through another portal is refused as if the
+Target did not exist, SendTargets gives each address with the tag of its
+group, and a Session never spans two groups.
+Changed in place, and compared whole.
+.RS
+.TP
+.B tag
+Integer, 1 to 65535, required, once per Target.
+The Target Portal Group Tag.
+.TP
+.B portals
+Array of strings, required, not empty.
+Each is
+.IR ADDRESS [: PORT ],
+with an IPv6 address in brackets and port 3260 when none is given.
+A portal belongs to one group only.
+.RE
+.TP
+.B immediate_data
+Boolean; default true.
+With true, a login may agree ImmediateData=Yes.
+Changed in place; logins that start afterwards use it.
+.TP
+.B max_burst_length
+Integer in bytes, 65536 to 16777215; default 262144.
+The largest MaxBurstLength a login agrees, and the most data one command
+carries.
+Fixed.
+.TP
+.B max_io_workers
+Integer, 1 to 256; default 4.
+The kernel threads that may issue the Target's medium I/O.
+Changed in place.
+.SS "[[lun]]"
+A LUN of a Target.
+LUNs are top\-level tables, not nested in
+.BR [[target]] .
+.TP
+.B target_name
+String, required.
+The TargetName.
+The Target must be in the documents or on the server.
+.TP
+.B number
+Integer, 1 to 255, required.
+Merge refuses LUN 0, which is administrative.
+.TP
+.B block_device_name
+String; default: none.
+The name of the Block Device the LUN presents; it must be in the
+documents or on the server.
+A LUN without one has no medium.
+Fixed, with one exception: merge puts the device into a removable LUN
+that has no medium.
+A
+.B [[lun]]
+without this key matches a live LUN with any Block Device.
+.TP
+.B removable
+Boolean; default false.
+With true, an initiator may eject the medium, and the operator may insert
+and remove one with
+.BR riscsi\-cmd (8).
+Fixed.
+.SS "[discovery]"
+Credentials for Discovery logins, which are bound to no Target.
+.TP
+.B initiator_credentials
+Array of tables; default: none.
+A Discovery login with a listed InitiatorName must authenticate with CHAP
+to list Targets.
+Sent every run.
+When the array is given, merge also clears every live Discovery
+credential whose name the array leaves out.
+.RS
+.TP
+.B initiator_name
+String, required.
+The InitiatorName.
+.TP
+.B chap_secret
+String, required.
+.TP
+.B chap_name
+String, 1 to 255 bytes; default: the InitiatorName.
+The CHAP_N the initiator sends.
+.RE
+.TP
+.B target_credential
+Table; default: none.
+The credential Discovery logins answer target authentication with.
+Sent every run.
+.RS
+.TP
+.B chap_secret
+String, required.
+.TP
+.B chap_name
+String, 1 to 255 bytes, required.
+The CHAP_N the Target side sends.
+.RE
+.SH EXAMPLES
+Present an image as LUN 1 of a Target on port 3260:
+.PP
+.nf
+.RS
+[[block_device]]
+name = "disk0"
+path = "/srv/disk0.raw"
+
+[[target]]
+name = "iqn.2026\-01.example:storage"
+
+[[lun]]
+target_name = "iqn.2026\-01.example:storage"
+number = 1
+block_device_name = "disk0"
+
+[[portal]]
+address = "192.0.2.10"
+port = 3260
+.RE
+.fi
+.PP
+Let two initiators log in, and require CHAP from one of them, with
+target authentication:
+.PP
+.nf
+.RS
+[[target]]
+name = "iqn.2026\-01.example:storage"
+initiator_acl = [
+    "iqn.2026\-01.example:open",
+    { initiator_name = "iqn.2026\-01.example:host", chap_secret = "4tH0Ds2Yq1kSIvJ8wB3Zmg" },
+]
+target_credential = { chap_secret = "Kq8Vn3Rt6Yw1Zb4Xc7Md2e" }
+.RE
+.fi
+.PP
+Reach a Target through two portal groups:
+.PP
+.nf
+.RS
+[[target]]
+name = "iqn.2026\-01.example:storage"
+portal_groups = [
+    { tag = 1, portals = ["192.0.2.1:3260"] },
+    { tag = 2, portals = ["198.51.100.1:3260"] },
+]
+.RE
+.fi
+.PP
+Require CHAP on Discovery logins:
+.PP
+.nf
+.RS
+[discovery]
+initiator_credentials = [
+    { initiator_name = "iqn.2026\-01.example:host", chap_secret = "Q2m7Lx0pV9sTn4KcWb8Ezg" },
+]
+target_credential = { chap_name = "portal", chap_secret = "Rf5hJ1uYk3NaZo6MdXq2Pw" }
+.RE
+.fi
+.PP
+Split a setup across a Config directory.
+.I /etc/riscsi/10\-storage.toml
+adds a QCOW2 device and its Target:
+.PP
+.nf
+.RS
+[[block_device]]
+name = "vm1"
+path = "/srv/vm1.qcow2"
+backend = "qcow2"
+
+[[target]]
+name = "iqn.2026\-01.example:vm1"
+max_io_workers = 8
+
+[[lun]]
+target_name = "iqn.2026\-01.example:vm1"
+number = 1
+block_device_name = "vm1"
+.RE
+.fi
+.PP
+.I /etc/riscsi/90\-local.toml
+is read after it, so its Target key wins and the other keys of the Target
+stay:
+.PP
+.nf
+.RS
+[[target]]
+name = "iqn.2026\-01.example:vm1"
+max_io_workers = 16
+.RE
+.fi
+.PP
+A removable LUN with no medium, which
+.B riscsi\-cmd lun insert\-medium
+fills later:
+.PP
+.nf
+.RS
+[[target]]
+name = "iqn.2026\-01.example:media"
+
+[[lun]]
+target_name = "iqn.2026\-01.example:media"
+number = 1
+removable = true
+.RE
+.fi
+.SH FILES
+.TP
+.I /etc/riscsi
+The Config directory the packaged service merges when it starts.
+Only root may read it.
+.SH SEE ALSO
+.BR riscsi\-cmd (8),
+.BR riscsi\-server (8)

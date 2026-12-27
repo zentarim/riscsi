@@ -1,0 +1,37 @@
+name: Root tests
+
+# Started by hand: they boot virtual machines inside the runner's own, which
+# GitHub allows but does not support.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: never
+  NO_COLOR: "1"
+
+jobs:
+  root-tests:
+    name: Root tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dmsetup e2fsprogs iproute2 nftables open-iscsi qemu-system-x86 sg3-utils virtiofsd virtme-ng xfsprogs
+      - name: Let the runner's user open /dev/kvm
+        run: sudo chmod 666 /dev/kvm
+      # The guests run Debian's 6.12 kernel, the minimum (ADR-0050). It comes
+      # with every module the tests load, and the runner's user can read it.
+      # virtme-ng wants a terminal, which script gives it.
+      - name: make root-test
+        run: script -qec 'make root-test ROOT_TEST_KERNEL=debian' /dev/null

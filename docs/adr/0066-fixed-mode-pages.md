@@ -1,0 +1,7 @@
+# Mode pages are fixed and report a volatile write cache
+
+A data LUN has three mode pages, Read-Write Error Recovery, Caching and Control, and no value in them is changeable. The Caching page sets WCE and the mode header sets DPOFUA. A completed write can sit in the host page cache, and QCOW2 metadata reaches disk only on flush (ADR-0058), so WCE=0 would claim durability riscsi does not have. An initiator that sees WCE=1 flushes with SYNCHRONIZE CACHE or FUA. Initiators read these values when they attach, so changing WCE later is awkward to undo. The Control page reports TAS=0, which ADR-0078 keeps on purpose. Every field of the Read-Write Error Recovery page is zero: riscsi retries nothing, reports no recovered error and reassigns no block. The page is optional, but `sg_format` reads it by default and stops when it is missing.
+
+MODE SELECT reads the parameter list and compares it with the current values: repeating them is GOOD, and any other value is INVALID FIELD IN PARAMETER LIST. Rejecting from the CDB alone would be simpler, but it would use the wrong sense code and refuse a legal no-op. The block count in a descriptor is ignored, because MODE SELECT cannot change capacity. A later changeable value starts here, and it brings a unit attention with it.
+
+An unbound LUN reports the same pages with no block descriptor, because it has no medium to describe. MODE SELECT on it is not ready.

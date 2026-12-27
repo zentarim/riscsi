@@ -1,0 +1,137 @@
+name: Checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+# A newer push to a branch cancels the run of the older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: never
+  NO_COLOR: "1"
+
+jobs:
+  format-and-lint:
+    name: Format and lint
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Cache dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: lint-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+      - run: make format-check
+      - run: make lint
+
+  python-unit-tests:
+    name: Python unit tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The system Python is 3.14, the version the Makefile builds with.
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bash-completion python3-pip python3-setuptools python3-venv python3-wheel qemu-utils
+      - run: make python-test
+
+  rust-unit-tests:
+    name: Rust unit tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y valgrind
+      - name: Cache dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: unit-test-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+      # The Makefile pins the version and installs it only when it is absent,
+      # so this key must change with it.
+      - name: Cache cargo-valgrind
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cargo-valgrind
+          key: cargo-valgrind-${{ runner.os }}-${{ hashFiles('Makefile') }}
+      # Registered buffers count against RLIMIT_MEMLOCK, and tests fail under
+      # a limit of 8 MiB. The limit holds for this step's shell only.
+      - name: make rust-unit-test
+        run: |
+          sudo prlimit --pid $$ --memlock=unlimited:unlimited
+          make rust-unit-test
+
+  live-tests:
+    name: Live tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libiscsi-bin libiscsi-dev
+      - name: Cache dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: live-test-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+      # The limit is raised for the same reason as in the Rust unit tests.
+      - name: make test
+        run: |
+          sudo prlimit --pid $$ --memlock=unlimited:unlimited
+          make test
+
+  # Runs once every other job has passed. Docker's build cache is not kept
+  # between runs, so it compiles everything.
+  debian-package:
+    name: Debian package
+    needs: [format-and-lint, python-unit-tests, rust-unit-tests, live-tests]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make deb-test
+      - name: Keep the package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: riscsi-deb
+          path: target/debian/*.deb
+          if-no-files-found: error
+          retention-days: 14

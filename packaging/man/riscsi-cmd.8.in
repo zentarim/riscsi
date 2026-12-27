@@ -1,0 +1,118 @@
+.TH RISCSI\-CMD 8 "@DATE@" "riscsi @VERSION@" "System Administration"
+.nh
+.ad l
+.SH NAME
+riscsi\-cmd \- configure the riscsi iSCSI target
+@SYNOPSIS@
+.SH DESCRIPTION
+.B riscsi\-cmd
+configures a running
+.BR riscsi\-server (8)
+over its Control endpoint.
+Most commands send the server one request and print its reply.
+Only root may use the Control endpoint of the packaged service, so run
+.B riscsi\-cmd
+as root.
+.PP
+.B daemon config merge
+reads Config documents, TOML files named with
+.BR \-\-config ,
+and brings the server to what they name:
+it adds and changes only what the documents name, and a second run sends
+nothing but the CHAP secrets they hold.
+It finds every conflict with the live server before it sends a command,
+and on a conflict it sends nothing.
+.B daemon config show
+stacks the documents into one without the server.
+A document that holds a CHAP secret must not be readable by group or others.
+.PP
+A command that sets a CHAP credential reads the secret from stdin,
+with a prompt on a terminal, and never from its arguments.
+.PP
+.B riscsi\-cmd help
+.RI [ COMMAND ...]
+prints the help of any command, as
+.B \-\-help
+after it does.
+@OPTIONS@
+.SH EXIT STATUS
+.TP
+.B 0
+The command succeeded.
+.TP
+.B 1
+The server refused the command, or it failed.
+.TP
+.B 2
+The command line was not valid.
+.TP
+.B 130
+The command was interrupted.
+.SH FILES
+.TP
+.I /var/run/riscsi/control.sock
+The Control endpoint when
+.B \-\-control\-socket
+is omitted.
+.TP
+.I /etc/riscsi
+The Config documents the packaged service merges when it starts.
+.TP
+.I /usr/share/bash\-completion/completions/riscsi\-cmd
+The bash completion of commands, options and their values.
+.SH EXAMPLES
+Present an image as LUN 1 of a Target on port 3260:
+.PP
+.nf
+.RS
+riscsi\-cmd block_device add \-\-name disk0 \-\-path /srv/disk0.raw
+riscsi\-cmd target add \-\-name iqn.2026\-01.example:storage
+riscsi\-cmd lun add \-\-target\-name iqn.2026\-01.example:storage \e
+    \-\-number 1 \-\-block\-device\-name disk0
+riscsi\-cmd portal add \-\-address 192.0.2.10 \-\-port 3260
+.RE
+.fi
+.PP
+Export a QCOW2 image in one step, as the lowest free LUN of the Target, and
+take it away again; the reply names the LUN number:
+.PP
+.nf
+.RS
+riscsi\-cmd export add \-\-target\-name iqn.2026\-01.example:storage \e
+    \-\-path /srv/vm1.qcow2 \-\-backend qcow2
+riscsi\-cmd export destroy \-\-target\-name iqn.2026\-01.example:storage \e
+    \-\-number 2
+.RE
+.fi
+.PP
+Require CHAP from one initiator:
+.PP
+.nf
+.RS
+riscsi\-cmd target set \-\-name iqn.2026\-01.example:storage \e
+    \-\-initiator\-acl iqn.2026\-01.example:host
+(umask 077; riscsi\-cmd chap secret > host.secret)
+riscsi\-cmd target initiator\-credential set \e
+    \-\-name iqn.2026\-01.example:storage \e
+    \-\-initiator\-name iqn.2026\-01.example:host < host.secret
+.RE
+.fi
+.PP
+List the Sessions logged in to a Target, with their Connections:
+.PP
+.nf
+.RS
+riscsi\-cmd \-O toml session list \-\-target\-name iqn.2026\-01.example:storage
+.RE
+.fi
+.PP
+Apply the Config documents in a directory:
+.PP
+.nf
+.RS
+riscsi\-cmd \-\-config /etc/riscsi daemon config merge
+.RE
+.fi
+.SH SEE ALSO
+.BR riscsi.toml (5),
+.BR riscsi\-server (8)
