@@ -391,6 +391,10 @@ impl BufferedIO {
         len: usize,
         buf: IoBuf,
     ) -> Result<(u64, Buffer), Error> {
+        debug_assert!(
+            self.has_region(buf.region()),
+            "the IoBuf is of another binding"
+        );
         let checked = if len > buf.len() {
             Err(Error::TooLong {
                 len,

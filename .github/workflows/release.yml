@@ -1,0 +1,30 @@
+name: Release
+
+# Drafts a release for a version tag. A person reads the draft and publishes it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    name: Draft release
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the tag names the version
+        run: packaging/draft-release.sh check "$GITHUB_REF_NAME"
+      - run: make deb-test
+      # Only this step gets the token that can write to the repository.
+      - name: Draft the release
+        run: packaging/draft-release.sh draft "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

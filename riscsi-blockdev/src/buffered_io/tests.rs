@@ -126,6 +126,21 @@ fn an_iobuf_outlives_unregister() {
     });
 }
 
+/// Two bindings on one ring have a region each, and an IoBuf of one is not
+/// for a transfer of the other.
+#[cfg(debug_assertions)]
+#[test]
+#[should_panic(expected = "the IoBuf is of another binding")]
+fn an_iobuf_of_another_binding_is_caught() {
+    let (_dir, device) = open_temp_device(4096, 512);
+    with_ring(2, async move |ring| {
+        let bio = BufferedIO::register(device.clone(), &ring, 2, 2).unwrap();
+        let other = BufferedIO::register(device.clone(), &ring, 2, 2).unwrap();
+        let buf = other.checkout(&ring).unwrap();
+        let _ = bio.schedule_read(&ring, 0, 512, buf);
+    });
+}
+
 const INVALID: &str = "invalid";
 const TOO_LONG: &str = "too long";
 const OUT_OF_RANGE: &str = "out of range";

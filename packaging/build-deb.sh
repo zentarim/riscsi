@@ -99,8 +99,6 @@ Description: userspace iSCSI target for Linux on io_uring
  iSCSI logical units, and riscsi-cmd configures it over its control socket.
  The riscsi-server service runs as the riscsi user and merges the Config
  documents in /etc/riscsi when it starts. It is installed disabled.
- .
- riscsi is under development and is not ready for production use.
 EOF
 
 mkdir -p "$out"

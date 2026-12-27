@@ -2,7 +2,7 @@
 
 A userspace iSCSI target for Linux that exports Raw File and QCOW2 images, including QCOW2 images with backing files, and host block devices. Each Target runs on its own thread over io_uring.
 
-riscsi is under development and is not ready for production use. See [Status](#status).
+[Benchmarks against LIO](#performance), the kernel's own iSCSI target, are further down this page.
 
 ## Foreword
 
@@ -41,7 +41,7 @@ make deb-test   # the same, then installs and purges it in a clean container
 make format
 ```
 
-Every push and pull request on GitHub runs `make format-check`, `make lint`, `make unit-test` and `make test` ([`checks.yml`](.github/workflows/checks.yml)). Once all of them pass, the run builds and tests the package with `make deb-test` and keeps it on its page for 14 days. `make root-test` runs there only when started by hand, on Debian's 6.12 kernel ([`root-tests.yml`](.github/workflows/root-tests.yml)).
+Every push and pull request on GitHub runs `make format-check`, `make lint`, `make unit-test` and `make test` ([`checks.yml`](.github/workflows/checks.yml)). Once all of them pass, the run builds and tests the package with `make deb-test` and keeps it on its page for 14 days. Pushing a `v*` tag drafts a release with the package ([`release.yml`](.github/workflows/release.yml)). `make root-test` runs there only when started by hand, on Debian's 6.12 kernel ([`root-tests.yml`](.github/workflows/root-tests.yml)).
 
 `make deb` builds in Docker and needs network access. The package installs `riscsi-server`, `riscsi-cmd` and its library, their man pages, and a `riscsi-server` systemd service, which it leaves disabled. The service runs as the `riscsi` user (see [Service](#service)) and merges the Config documents in `/etc/riscsi` when it starts (ADR-0108):
 

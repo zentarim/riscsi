@@ -8,8 +8,8 @@
 # buffer of the region when its ring is dropped, and the retired-region tests
 # for the same reason after its retirement. The foreign give-back test
 # leaks because a forgotten buffer keeps its region from being freed, and the
-# scratch buffer test because a buffer dropped while unwinding never goes back
-# to its region.
+# scratch buffer test and the test of another binding's IoBuf because a buffer
+# dropped while unwinding never goes back to its region.
 {
    region_leak_test
    Memcheck:Leak
@@ -72,6 +72,13 @@
    match-leak-kinds: definite,indirect,possible
    ...
    fun:*scratch_buffer_is_a_bug*
+}
+{
+   buffered_io_other_binding_test
+   Memcheck:Leak
+   match-leak-kinds: definite,indirect,possible
+   ...
+   fun:*an_iobuf_of_another_binding_is_caught*
 }
 {
    table_leak_busy_retired_test

@@ -6,6 +6,8 @@
 
 **Test.** `make deb-test` builds the package, installs it with `apt-get` in a clean `debian:trixie` container, runs `riscsi-server --help` and `riscsi-cmd --help`, purges it, and fails if the commands or the library are left. It does not start the service, because no systemd runs in the container. On GitHub it runs for every push and pull request once the other checks have passed, and the package stays on the run's page for 14 days.
 
+**Release.** Pushing a tag `v<version>` to GitHub starts `release.yml`, which builds and tests the package again and drafts a release that holds it, with its SHA-256 in the notes. A tag that does not name the version in `Cargo.toml` fails before the build. A person reads the draft and publishes it, because the workflow does not wait for the other checks. There is no apt repository.
+
 **Contents.**
 
 - `/usr/sbin/riscsi-server`, stripped.
@@ -23,7 +25,7 @@
 ## Considered options
 
 - **cargo-deb.** Rejected: it is a third-party tool, and it packages Cargo binaries, not the `riscsi-cmd` library.
-- **A `debian/` source package built with `dpkg-buildpackage` and debhelper.** Rejected: it brings a changelog, rules and a source package to keep for a project that is not ready for production.
+- **A `debian/` source package built with `dpkg-buildpackage` and debhelper.** Rejected: it brings a changelog, rules and a source package to keep, and the package goes into no Debian archive, which is what needs them.
 - **Building on the host.** Rejected: the package would need the build host's glibc.
 - **Shipping the `riscsi-cmd` zipapp.** Rejected: it would be a second copy of the library the package installs.
 - **`Type=simple` with an `ExecStartPost` that polls for the control socket.** Rejected: readiness would be guessed, and `riscsi-cmd` does not retry a connection.
